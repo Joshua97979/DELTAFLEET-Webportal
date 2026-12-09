@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Startseite · Delta Fleet</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
+  <meta name="google-site-verification" content="A4geSZ4HFhTU_QW2JlScZE-WI0JHP027N8NlIKPK5t4"/>
+  
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+</head>
+
+<body>
+
+<header>
+  <div class="header-wrapper">
+    <div class="header-left-btn" id="headerLeftBtn">
+      <div class="title-block">
+        <h1>Startseite</h1>
+      </div>
+
+      <div id="itemsDropdown" class="header-dropdown-menu" aria-hidden="true">
+		<div class="dropdown-item" role="link" tabindex="0" data-url="https://deltafleet-webapp.web.app/Events_und_Kalender/">Events &amp; Kalender</div>
+        <div class="dropdown-item" role="link" tabindex="0" data-url="https://deltafleet-webapp.web.app/ReconBericht/">Recon-Bericht</div>
+        <div class="dropdown-item" role="link" tabindex="0" data-url="https://deltafleet-webapp.web.app/FleetPlanner/">Flottenplaner</div>
+		<div class="dropdown-item" role="link" tabindex="0" data-url="https://deltafleet-webapp.web.app/Benutzerverwaltung/">Benutzerverwaltung</div>
+	  </div>
+    </div>
+	<div class="top-buttons">
+		<button id="logoutBtn" title="Abmelden">
+			<span class="material-icons-outlined">power_settings_new</span>
+		</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+	<div class="panel loginPanel hidden">
+		<!-- Linke Spalte: Login-Formular -->
+		<div class="login-left-side">
+			<form id="loginForm" novalidate>
+				<div class="input-wrapper">
+					<input id="emailInput" type="email" placeholder="Benutzername" autocomplete="email" required>
+				</div>
+				<div class="pw-wrapper">
+					<input id="pwInput" type="password" placeholder="Passwort" autocomplete="current-password" required>
+					<span id="togglePw" class="material-icons-outlined eye">visibility</span>
+					<div id="pwError" class="error-text">Falsches Passwort</div>
+				</div>
+				<button type="submit" class="login-btn">Login</button>
+			</form>
+			<div class="login-footer">
+				<a href="Impressum_und_Datenschutz.html" class="impressum-link">Impressum & Datenschutz</a>
+			</div>
+		</div>
+
+		<!-- Rechte Spalte: Dein roter Kasten (Discord Widget) -->
+		<div class="login-right-side">
+			<iframe src="https://discord.com/widget?id=1265012578422226954&theme=dark" 
+				width="100%" 
+				height="100%" 
+				allowtransparency="true" 
+				frameborder="0" 
+				sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts">
+			</iframe>
+		</div>
+	</div>
+</div>
+
+<div id="logoutModal" class="modal hidden">
+  <div class="panel">
+    <h3>Abmelden</h3>
+    <p>Möchtest du dich wirklich abmelden?</p>
+    <div class="modal-buttons">
+      <button id="cancelLogoutBtn">Abbrechen</button>
+      <button id="confirmLogoutBtn" class="danger-btn">Logout</button>
+    </div>
+  </div>
+</div>
+
+<div id="displayNameModal" class="modal hidden">
+  <div class="panel">
+    <h3>Willkommen!</h3>
+    <p>Bitte wähle einen Anzeigenamen:</p>
+    <div style="position: relative; width: 100%; margin-bottom: 20px;">
+      <input id="modalDisplayNameInput" type="text" placeholder="Anzeigename" required style="width: 100%; box-sizing: border-box;">
+      <div id="modalDisplayNameError" class="error-text">Bitte Namen eingeben</div>
+    </div>
+    <div class="modal-buttons">
+      <button id="saveDisplayNameBtn">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

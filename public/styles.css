@@ -1,0 +1,392 @@
+/* styles.css */
+.hidden {
+display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #121212;
+  color: #e0e0e0;
+  height: 100vh;        /* Geändert von min-height: 100vh */
+  overflow: hidden;     /* Verhindert das Scrollen der gesamten Seite */
+  display: flex;
+  flex-direction: column;
+}
+
+h1 {
+margin:0;
+}
+
+h2, h3 { margin-top: 0; }
+
+header {
+padding: 20px 20px 0px 20px;
+background: #121212;
+}
+
+.header-wrapper {
+padding: 0px 20px 0px 0px;
+background: #1c1c1c;
+border: 1px solid #444;
+border-radius: 6px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-shrink: 0;
+}
+
+.header-left-btn {
+padding-top: 12px;
+padding-left: 20px;
+padding-bottom: 12px;
+padding-right: 20px;
+position: relative;
+z-index: 500;
+transition: background 0.2s;
+border-radius: 6px;
+}
+
+.header-left-btn:hover {
+background: #2a2a2a;
+cursor: pointer;
+}
+
+.header-left-btn:has(.header-dropdown-menu.show) {
+background: #2a2a2a;
+border-right: 1px solid #444;
+border-radius: 6px 6px 0px 0px;
+}
+
+.header-wrapper:has(.header-left-btn .header-dropdown-menu.show) {
+border-radius: 6px 6px 0px 0px;
+}
+
+.header-dropdown-menu {
+position: absolute;
+top: calc(100%);
+left: -1px;
+min-width: calc(100%);
+width: max-content;
+background: #1e1e1e;
+border-right: 1px solid #444;
+border-bottom: 1px solid #444;
+border-left: 1px solid #444;
+border-radius: 0 0 6px 6px;
+padding: 6px 0;
+display: none;
+z-index: 999;
+}
+
+.header-dropdown-menu.show {
+display: block;
+}
+
+.header-dropdown-menu .dropdown-item {
+padding: 10px 14px;
+font-size: 0.9em;
+cursor: pointer;
+color: #e0e0e0;
+}
+
+.header-dropdown-menu .dropdown-item:hover {
+background: #2a2a2a;
+}
+
+.top-buttons {
+display: flex;
+gap: 8px;
+}
+
+.title-block {
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+}
+
+.container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  flex: 1;
+  width: 100%;
+  min-height: 0;        /* Wichtig für das Flexbox-Verhalten */
+  overflow: hidden;     /* Verhindert Überläufe */
+  box-sizing: border-box;
+}
+
+.panel {
+  background: #1c1c1c;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 15px;
+  flex: 1;
+  overflow-y: auto;     /* Aktiviert das Scrollen nur innerhalb des Panels */
+  min-height: 0;        /* Zwingt das Panel, sich flexibel einzupassen */
+}
+
+input, button {
+background: #2a2a2a;
+color: #eee;
+border: 1px solid #444;
+padding: 6px 12px;
+border-radius: 4px;
+font-size: 0.9em;
+transition: background-color 0.2s;
+}
+
+input:hover {
+background: #1c1c1c;
+}
+
+button:hover {
+background: #333;
+cursor: pointer;
+}
+
+form {
+inset: 0;
+display: flex;
+flex-direction: column;
+gap: 12px;
+align-items: center;
+justify-content: center;
+}
+
+.input-wrapper, .pw-wrapper, .login-btn {
+position: relative;
+width: 240px;
+}
+
+.pw-wrapper {
+margin-bottom: 16px;
+}
+
+.input-wrapper input, .pw-wrapper input, .login-btn {
+width: 100%;
+box-sizing: border-box;
+}
+
+.loginPanel {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+}
+
+.login-left-side {
+	flex: 1;
+	height: 100%;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.login-right-side {
+	position: absolute;
+	right: 20px;
+	top: 20px;
+	bottom: 20px;
+	width: 320px;
+	background: #121212;
+	border: 1px solid #444;
+	border-radius: 4px;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.login-footer {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+.impressum-link {
+  color: #666;
+  font-size: 0.8em;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.impressum-link:hover {
+  color: #aaa;
+  text-decoration: underline;
+}
+
+.pw-wrapper input {
+padding-right: 32px;
+}
+
+.eye {
+position: absolute;
+right: 8px;
+top: 50%;
+transform: translateY(-50%);
+cursor: pointer;
+color: #aaa;
+font-size: 20px;
+transition: color 0.2s;
+}
+
+.eye:hover {
+color: #fff;
+}
+
+input.error {
+border: 2px dashed #e02e2a;
+}
+
+.error-text {
+position: absolute;
+left: 0;
+top: 100%;
+margin-top: 4px;
+font-size: 0.8em;
+color: #e02e2a;
+display: none;
+}
+
+.error-text.show {
+display: block;
+}
+
+@keyframes shake {
+0%   { transform: translateX(0); }
+20%  { transform: translateX(-4px); }
+40%  { transform: translateX(4px); }
+60%  { transform: translateX(-4px); }
+80%  { transform: translateX(4px); }
+100% { transform: translateX(0); }
+}
+
+.error-text.shake {
+animation: shake 0.35s ease;
+}
+
+input::-ms-reveal {
+display: none;
+}
+
+.modal {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.7);
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 1000;
+}
+
+.modal .panel {
+text-align: center;
+min-width: 300px;
+max-width: 0%;
+}
+
+.modal-buttons {
+display: flex;
+justify-content: center;
+gap: 15px;
+margin-top: 20px;
+}
+
+.danger-btn {
+background: #e02e2a;
+border: 1px solid #b0201d;
+}
+
+.danger-btn:hover {
+background: #b0201d;
+}
+
+/* Ändere nur die Sekundenangaben in der .spinner-Klasse und behalte das doppelte Verhältnis bei (z. B. 0.8s / 1.6s oder 1.0s / 2.0s) */
+.spinner {
+  width: 80px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 8px solid #e0e0e0;
+  animation:
+    l20-1 1.0s infinite linear alternate,
+    l20-2 2.0s infinite linear;
+  margin: auto;
+}
+@keyframes l20-1{
+   0%    {clip-path: polygon(50% 50%,0       0,  50%   0%,  50%    0%, 50%    0%, 50%    0%, 50%    0% )}
+   12.5% {clip-path: polygon(50% 50%,0       0,  50%   0%,  100%   0%, 100%   0%, 100%   0%, 100%   0% )}
+   25%   {clip-path: polygon(50% 50%,0       0,  50%   0%,  100%   0%, 100% 100%, 100% 100%, 100% 100% )}
+   50%   {clip-path: polygon(50% 50%,0       0,  50%   0%,  100%   0%, 100% 100%, 50%  100%, 0%   100% )}
+   62.5% {clip-path: polygon(50% 50%,100%    0, 100%   0%,  100%   0%, 100% 100%, 50%  100%, 0%   100% )}
+   75%   {clip-path: polygon(50% 50%,100% 100%, 100% 100%,  100% 100%, 100% 100%, 50%  100%, 0%   100% )}
+   100%  {clip-path: polygon(50% 50%,50%  100%,  50% 100%,   50% 100%,  50% 100%,  50% 100%, 0%   100% )}
+}
+@keyframes l20-2{ 
+  0%    {transform:scaleY(1)  rotate(0deg)}
+  49.99%{transform:scaleY(1)  rotate(135deg)}
+  50%   {transform:scaleY(-1) rotate(0deg)}
+  100%  {transform:scaleY(-1) rotate(-135deg)}
+}
+
+#logoutBtn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    color: #a9a9a9;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#logoutBtn .material-icons-outlined {
+    font-size: 20px;
+}
+
+#logoutBtn:hover {
+    background: #3A1D1B;
+    color: #E4736C;
+}
+
+/* Scrollbar-Styling für Chrome, Edge und Safari */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1c1c1c;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+  border: 2px solid #1c1c1c; /* Erzeugt einen sauberen Abstand zum Track */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Für Firefox (optional) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #444 #1c1c1c;
+}
+
+.modal .panel h3 {
+  font-size: 1.1em;
+  border-bottom: 1px solid #444;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+  color: #ddd;
+}

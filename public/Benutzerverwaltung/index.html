@@ -1,0 +1,150 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Benutzerverwaltung · Delta Fleet</title>
+
+		<link rel="stylesheet" href="styles.css">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
+
+		<!-- Firebase -->
+		<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+		<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+		<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+	</head>
+
+	<body>
+		<header>
+			<div class="header-wrapper">
+				<div style="display: flex; align-items: center; gap: 12px; padding-left: 0;">
+					<div class="header-left-btn" id="headerLeftBtn">
+						<div class="title-block">
+							<h1>Benutzerverwaltung</h1>
+						</div>
+
+						<div id="itemsDropdown" class="header-dropdown-menu" aria-hidden="true">
+							<div class="dropdown-item" role="link" tabindex="0" data-url="https://deltafleet-webapp.web.app/Events_und_Kalender/">Events &amp; Kalender</div>
+							<div class="dropdown-item" role="link" tabindex="0" data-url="https://deltafleet-webapp.web.app/ReconBericht/">Recon-Bericht</div>
+							<div class="dropdown-item" role="link" tabindex="0" data-url="https://deltafleet-webapp.web.app/FleetPlanner/">Flottenplaner</div>
+						</div>
+					</div>
+					<!-- Neuer Button für Admins (standardmäßig hidden) -->
+					<button id="addUserBtn" class="hidden" title="Neuer Benutzer">
+						<span class="material-icons-outlined">person_add</span>
+					</button>
+				</div>
+				<div class="top-buttons">
+					<button id="saveBtn" class="hidden">Speichern</button>
+					<button id="logoutBtn" title="Abmelden">
+						<span class="material-icons-outlined">power_settings_new</span>
+					</button>
+					<span id="onlineCount" class="online-badge" title="">
+						0<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 5px; vertical-align: -1px; opacity: 0.85;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+					</span>
+				</div>
+			</div>
+		</header>
+
+		<div class="container">
+			<div class="panel users-panel" id="mainPanel">
+				<div id="userList" class="user-list"></div>
+			</div>
+		</div>
+
+		<div id="logoutModal" class="modal hidden">
+			<div class="panel">
+				<h3>Abmelden</h3>
+				<p>Möchtest du dich wirklich abmelden?</p>
+				<div class="modal-buttons">
+					<button id="cancelLogoutBtn">Abbrechen</button>
+					<button id="confirmLogoutBtn" class="danger-btn">Logout</button>
+				</div>
+			</div>
+		</div>
+
+		<div id="changePasswordModal" class="modal hidden">
+			<div class="panel">
+				<h3>Passwort ändern</h3>
+				<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+					<div class="pw-wrapper" style="width: 100%; margin-bottom: 0;">
+						<input id="oldPwInput" type="password" placeholder="Altes Passwort" required style="width: 100%; box-sizing: border-box;">
+					</div>
+					<div class="pw-wrapper" style="width: 100%; margin-bottom: 0;">
+						<input id="newPwInput" type="password" placeholder="Neues Passwort" required style="width: 100%; box-sizing: border-box;">
+					</div>
+					<div class="pw-wrapper" style="width: 100%; margin-bottom: 0;">
+						<input id="confirmPwInput" type="password" placeholder="Neues Passwort wiederholen" required style="width: 100%; box-sizing: border-box;">
+					</div>
+					<div id="changePwError" class="error-text" style="position: relative; margin-top: 4px;"></div>
+				</div>
+				<div class="modal-buttons">
+					<button id="cancelChangePwBtn">Abbrechen</button>
+					<button id="saveChangePwBtn">Speichern</button>
+				</div>
+			</div>
+		</div>
+		
+		<div id="online-tooltip" class="sighting-tooltip hidden">
+			<div class="tooltip-row" style="font-weight: bold; border-bottom: 1px solid #444; padding-bottom: 4px; margin-bottom: 4px;">Aktive Benutzer</div>
+			<div id="online-users-list" style="display: flex; flex-direction: column; gap: 4px;"></div>
+		</div>
+		
+		<div id="addUserModal" class="modal-overlay hidden">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h2>Neuen Benutzer anlegen</h2>
+					<button class="close-modal" id="btnCloseAddUserTop">&times;</button>
+				</div>
+				<div class="modal-body">
+					<div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 0;">
+						<div style="display: flex; flex-direction: column; gap: 6px; width: 100%;">
+							<label class="user-label" style="font-size: 0.85em; color: rgba(255,255,255,0.7);">E-Mail (Anmeldename)</label>
+							<input id="addEmailInput" type="email" placeholder="E-Mail-Adresse" required style="width: 100%; box-sizing: border-box;">
+						</div>
+						<div style="display: flex; flex-direction: column; gap: 6px; width: 100%;">
+							<label class="user-label" style="font-size: 0.85em; color: rgba(255,255,255,0.7);">Passwort</label>
+							<input id="addPwInput" type="password" placeholder="Passwort (min. 6 Zeichen)" required style="width: 100%; box-sizing: border-box;">
+						</div>
+						<div style="display: flex; flex-direction: column; gap: 6px; width: 100%;">
+							<label class="user-label" style="font-size: 0.85em; color: rgba(255,255,255,0.7);">Anzeigename (optional)</label>
+							<input id="addDisplayNameInput" type="text" placeholder="Anzeigename" style="width: 100%; box-sizing: border-box;">
+						</div>
+						<div style="display: flex; flex-direction: column; gap: 6px; width: 100%;">
+							<label class="user-label" style="font-size: 0.85em; color: rgba(255,255,255,0.7);">Gruppen</label>
+							<div class="checkbox-group" id="addGroupCheckboxes">
+								<label><input type="checkbox" value="User" checked disabled> User</label>
+								<label><input type="checkbox" value="Admin"> Admin</label>
+								<label><input type="checkbox" value="Fleet"> Fleet</label>
+								<label><input type="checkbox" value="Recon"> Recon</label>
+							</div>
+						</div>
+						<div id="addUserError" class="error-text" style="position: relative; margin-top: 4px;"></div>
+					</div>
+				</div>
+				<div style="padding: 15px 20px; border-top: 1px solid #444; text-align: right; display: flex; justify-content: flex-end; gap: 10px;">
+					<button id="cancelAddUserBtn">Abbrechen</button>
+					<button id="saveAddUserBtn">Anlegen</button>
+				</div>
+			</div>
+		</div>
+		
+		<div id="deleteUserModal" class="modal hidden">
+			<div class="panel" style="max-width: 420px; width: 100%;">
+				<h3 style="text-align: center;">Benutzer aus Datenbank löschen</h3>
+				<p style="text-align: left; margin-bottom: 16px; color: #e0e0e0; line-height: 1.4;">
+					Möchtest du diesen Benutzer wirklich aus der Realtime Datenbank löschen?<br><br>
+					<strong style="color: #e02e2a;">Wichtiger Hinweis:</strong> Du musst den Benutzer zusätzlich aus dem <strong>Google Firebase Authentication</strong>-Modul löschen, da sich der Benutzer andernfalls einfach erneut anmelden kann!
+				</p>
+				<div id="deleteUserError" class="error-text" style="position: relative; margin-bottom: 12px;"></div>
+				<div class="modal-buttons">
+					<button id="cancelDeleteUserBtn">Abbrechen</button>
+					<button id="confirmDeleteUserBtn" class="danger-btn">Aus Datenbank löschen</button>
+				</div>
+			</div>
+		</div>
+		
+		<script src="app.js"></script>
+	</body>
+</html>

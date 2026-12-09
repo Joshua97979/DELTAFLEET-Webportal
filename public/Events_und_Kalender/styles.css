@@ -1,0 +1,1594 @@
+/* styles.css - Bereinigte Version */
+.hidden {
+    display: none !important; 
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #121212;
+  color: #e0e0e0;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  flex-direction: column;
+}
+
+h1 {
+	margin: 0;
+}
+
+h2, h3 { 
+    margin-top: 0; 
+}
+
+header {
+  padding: 20px 20px 0px 20px;
+  background: #121212;
+}
+
+.header-wrapper {
+    padding: 0px 20px 0px 0px;
+    background: #1c1c1c;
+    border: 1px solid #444;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.header-left-btn {
+  padding: 12px 20px;
+  position: relative;
+  z-index: 500;
+  transition: background 0.2s;
+  border-radius: 6px;
+}
+  
+.header-left-btn:hover {
+  background: #2a2a2a;
+  cursor: pointer;
+}
+  
+.header-left-btn:has(.header-dropdown-menu.show) {
+  background: #2a2a2a;
+  border-right: 1px solid #444;
+  border-radius: 6px 6px 0px 0px;
+}
+  
+.header-wrapper:has(.header-left-btn .header-dropdown-menu.show) {
+  border-radius: 6px 6px 0px 0px;
+}
+  
+.header-dropdown-menu {
+  position: absolute;
+  top: calc(100%);
+  left: -1px;
+  min-width: calc(100%);
+  width: max-content;
+  background: #1e1e1e;
+  border-right: 1px solid #444;
+  border-bottom: 1px solid #444;
+  border-left: 1px solid #444;
+  border-radius: 0 0 6px 6px;
+  padding: 6px 0;
+  display: none;
+  z-index: 999;
+}
+
+.header-dropdown-menu.show {
+  display: block;
+}
+
+.header-dropdown-menu .dropdown-item {
+  padding: 10px 14px;
+  font-size: 0.9em;
+  cursor: pointer;
+  color: #e0e0e0;
+}
+
+.header-dropdown-menu .dropdown-item:hover {
+  background: #2a2a2a;
+}
+
+.title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.top-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.panel {
+  background: #1c1c1c;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 15px;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* Linkes Panel behält die feste Maximalgröße wie das Crew-Panel im Fleetplaner */
+.left-panel {
+  flex: 0.5;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.panel-header-sticky.scrolled {
+  border-bottom-color: #444;
+}
+
+.panel-header-sticky h2 {
+  margin: 0;
+}
+
+.left-panel .panel-content {
+  padding: 0 15px 15px 15px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.sort-toggle-btn {
+  background: transparent;
+  border: none;
+  padding: 4px 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 4px;
+  color: #a9a9a9;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.sort-toggle-btn:hover {
+  background: #2a2a2a;
+  color: #eee;
+}
+
+.sort-toggle-btn .material-icons-outlined {
+  font-size: 18px;
+}
+
+.panel-header-sticky {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 15px 12px 15px;
+  border-bottom: 1px solid transparent;
+  transition: border-bottom-color 0.2s ease;
+  flex-shrink: 0;
+  background: #1c1c1c;
+  z-index: 2;
+}
+
+.right-panel {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	padding: 0 !important;
+	overflow: hidden !important;
+	position: relative;
+}
+
+/* ===================================================
+   Tages-Events Popup Styles
+   =================================================== */
+
+.day-events-popup {
+	position: absolute;
+	width: 320px;
+	max-height: 350px;
+	background: #1e1e1e;
+	border: 1px solid #444;
+	border-radius: 6px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+	z-index: 1500;
+	display: none;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.day-events-popup.show {
+	display: flex;
+}
+
+.day-events-popup-header {
+	padding: 3px 12px;
+	background: #252525;
+	border-bottom: 1px solid #444;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-weight: bold;
+	font-size: 0.9em;
+	color: #eee;
+}
+
+.day-events-popup-body {
+	padding: 10px;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-height: 290px;
+}
+
+.day-popup-event-card {
+	position: relative;
+	background: #4d4d4d;
+	border-radius: 4px;
+	overflow: hidden;
+	padding: 8px 10px 8px 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	cursor: pointer;
+	transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.day-popup-event-card:hover {
+	background: #343434;
+	padding-left: 30px;
+}
+
+.day-popup-event-stripe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	bottom: 0;
+	width: 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: width 0.2s ease;
+}
+
+.day-popup-event-card:hover .day-popup-event-stripe {
+	width: 22px;
+}
+
+.day-popup-event-stripe span {
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	font-size: 0.7em;
+	font-weight: 600;
+	color: #ffffff;
+	white-space: nowrap;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+.day-popup-event-card:hover .day-popup-event-stripe span {
+	opacity: 1;
+}
+
+.day-popup-event-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 0.75em;
+	color: #c2c2c2;
+}
+
+.day-popup-event-title {
+	font-size: 0.95em;
+	font-weight: bold;
+	color: #e0e0e0;
+	word-break: break-word;
+}
+
+.right-panel .panel-content {
+  padding: 15px;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 0px;
+}
+
+input, button {
+  background: #2a2a2a;
+  color: #eee;
+  border: 1px solid #444;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  transition: background-color 0.2s;
+}
+
+input:hover {
+	background: #1c1c1c;
+}
+
+button:hover {
+  background: #333;
+  cursor: pointer;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal .panel {
+  text-align: center;
+  min-width: 300px;
+  max-width: 90%;
+  flex: initial;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.danger-btn {
+  background: #e02e2a;
+  border: 1px solid #b0201d;
+}
+
+.danger-btn:hover {
+  background: #b0201d;
+}
+
+.online-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #a9a9a9;
+	height: 32px;
+	border-radius: 4px;
+	font-size: 14px;
+	font-weight: 500;
+	cursor: default;
+	user-select: none;
+}
+
+.online-badge:hover {
+	color: #eee;
+}
+
+.sighting-tooltip {
+    position: fixed;
+    background: #1e1e1e;
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    pointer-events: none;
+    color: #eee;
+    font-size: 0.85em;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tooltip-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+#logoutBtn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    color: #a9a9a9;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#logoutBtn .material-icons-outlined {
+    font-size: 20px;
+}
+
+#logoutBtn:hover {
+    background: #3A1D1B;
+    color: #E4736C;
+}
+
+/* ===================================================
+   Event-Listen & Datums-Trennbalken Styles (Konzept 3)
+   =================================================== */
+
+.event-card {
+    position: relative;
+    background: #4d4d4d;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    padding: 12px 14px 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.event-card:hover {
+    background: #343434;
+    padding-left: 38px;
+}
+
+.event-stripe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 0.2s ease;
+}
+
+.event-card:hover .event-stripe {
+    width: 26px;
+}
+
+.event-stripe span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 0.75em;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.event-card:hover .event-stripe span {
+    opacity: 1;
+}
+
+.event-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8em;
+    color: #c2c2c2;
+}
+
+.event-title {
+    font-size: 1.05em;
+    font-weight: bold;
+    color: #e0e0e0;
+    word-break: break-word;
+}
+
+.date-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #888;
+    font-size: 0.85em;
+    margin: 16px 0 10px 0;
+    font-weight: 500;
+}
+
+.date-divider::before,
+.date-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+.date-divider span {
+    padding: 0 10px;
+}
+
+/* Scrollbar-Styling für Chrome, Edge und Safari */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1c1c1c;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+  border: 2px solid #1c1c1c; /* Erzeugt einen sauberen Abstand zum Track */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Für Firefox (optional) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #444 #1c1c1c;
+}
+
+/* ===================================================
+   Kalender & Navigations-Styles
+   =================================================== */
+
+.calendar-nav-btn {
+  background: transparent;
+  border: none;
+  padding: 4px 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 4px;
+  color: #a9a9a9;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.calendar-nav-btn:hover {
+  background: #2a2a2a;
+  color: #eee;
+}
+
+.calendar-nav-btn .material-icons-outlined {
+  font-size: 20px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: auto repeat(6, 1fr);
+    gap: 6px;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.calendar-weekday-header {
+    text-align: center;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: #888;
+    padding: 4px 0;
+}
+
+.calendar-day-cell {
+    background: #242424;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    box-sizing: border-box;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+    transition: background-color 0.2s ease;
+	cursor: pointer;
+}
+
+.calendar-day-cell.other-month {
+    background: #181818;
+    border-color: #262626;
+}
+
+.calendar-day-cell.other-month .calendar-day-number {
+    color: #555;
+}
+
+.calendar-day-cell.today {
+    border-color: #BF984E;
+    background: #2c2920;
+}
+
+.calendar-day-number {
+    font-size: 0.65em;
+    font-weight: bold;
+    color: #ccc;
+    align-self: flex-end;
+    flex-shrink: 0;
+}
+
+.calendar-day-events {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+    flex: 1;
+    min-height: 0;
+    padding-bottom: 12px;
+}
+
+.calendar-overflow-indicator {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 0px;
+    font-size: 0.65em;
+    color: #e0e0e0;
+    background: #4d4d4d; 
+    font-weight: bold;
+    letter-spacing: 2px;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+	border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+	line-height: 0.4;
+	transition: background-color 0.2s ease;
+}
+
+.calendar-overflow-indicator:hover {
+	background: #686868;
+}
+
+.calendar-event-item {
+    background: #4d4d4d;
+    border-radius: 3px;
+    padding: 2px 5px;
+    font-size: 0.68em;
+    border-left: 4.9px solid #50677C;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s;
+}
+
+.calendar-event-item:hover {
+    background: #3d3d3d;
+}
+
+.calendar-event-item.other-month-event {
+    opacity: 0.45;
+}
+
+.calendar-event-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7em;
+    color: #aaa;
+}
+
+.calendar-event-title {
+    font-weight: normal;
+    color: #e0e0e0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.calendar-day-cell:hover {
+    background: #2d2d2d;
+}
+
+.calendar-day-cell.other-month:hover {
+    background: #222222;
+}
+
+.calendar-day-cell.today:hover {
+    background: #363228;
+}
+
+.calendar-day-cell:has(.calendar-event-item:hover) {
+    background: #242424;
+}
+
+.calendar-day-cell.other-month:has(.calendar-event-item:hover) {
+    background: #181818;
+}
+
+.calendar-day-cell.today:has(.calendar-event-item:hover) {
+    background: #2c2920;
+}
+
+.calendar-event-item.single-event .calendar-event-title {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.calendar-day-cell:hover:not(:has(.calendar-event-item:hover)) .calendar-overflow-indicator {
+    background: #3d3d3d;
+}
+.calendar-day-cell.other-month:hover:not(:has(.calendar-event-item:hover)) .calendar-overflow-indicator {
+    background: #3d3d3d;
+}
+.calendar-day-cell.today:hover:not(:has(.calendar-event-item:hover)) .calendar-overflow-indicator {
+    background: #3d3d3d;
+}
+
+
+/* ===================================================
+   Seiten-Toggle-Button Styles
+   =================================================== */
+
+.panel-toggle-btn {
+  background: transparent;
+  border: none;
+  padding: 12px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 6px;
+  color: #a9a9a9;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  font-size: 0.9em;
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.panel-toggle-btn:hover {
+  background: #2a2a2a;
+  color: #eee;
+}
+
+.panel-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  color: inherit;
+}
+
+/* ===================================================
+   Header Suchleisten-Styles
+   =================================================== */
+
+.header-search-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 0 20px;
+    max-width: 600px;
+}
+
+.header-search-container input {
+    width: 100%;
+    max-width: 450px;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    color: #eee;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.header-search-container input:focus {
+    outline: none;
+    border-color: #BF984E;
+    background: #1c1c1c;
+}
+
+/* ===================================================
+   Kalender Animations-Styles (Wisch-Effekt)
+   =================================================== */
+
+.calendar-viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.calendar-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 200%;
+    display: flex;
+    flex-direction: column;
+}
+
+.calendar-slide-pane {
+    width: 100%;
+    height: 50%;
+    box-sizing: border-box;
+}
+
+/* ===================================================
+   Hervorhebung für Heute & Nächstes Event (Linke Liste)
+   =================================================== */
+
+.date-divider.today span {
+    color: #BF984E;
+    font-weight: bold;
+}
+
+.date-divider.today::before,
+.date-divider.today::after {
+    border-bottom-color: #BF984E;
+}
+
+.event-card.next-event {
+    border: 1px solid #BF984E;
+    background: #2c2920;
+}
+
+.event-card.next-event:hover {
+    background: #363228;
+}
+
+/* ===================================================
+   Art-Filter-Toggle-Button Styles
+   =================================================== */
+
+.art-filter-toggle-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 4px;
+  color: #a9a9a9;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  font-size: 0.9em;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.art-filter-toggle-btn:hover {
+  background: #2a2a2a;
+  color: #eee;
+}
+
+.art-filter-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+}
+
+.filter-circle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ===================================================
+   Kalender Monats- & Jahres-Picker Styles
+   =================================================== */
+
+.calendar-month-btn {
+    background: transparent;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendar-month-btn:hover {
+    background: #2a2a2a;
+}
+
+.calendar-month-btn:hover span {
+    color: #eee !important;
+}
+
+.month-picker-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e1e1e;
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+    display: none;
+    z-index: 999;
+    width: 230px;
+    box-sizing: border-box;
+}
+
+.month-picker-dropdown.show {
+    display: block;
+}
+
+.month-picker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #333;
+}
+
+.month-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.month-picker-item {
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 8px 4px;
+    text-align: center;
+    font-size: 0.85em;
+    color: #ccc;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.month-picker-item:hover {
+    background: #333;
+    color: #fff;
+    border-color: #555;
+}
+
+.month-picker-item.current-month {
+    border-color: #BF984E;
+    color: #BF984E;
+    font-weight: bold;
+}
+
+.month-picker-item.selected {
+    background: #BF984E;
+    color: #121212;
+    font-weight: bold;
+    border-color: #BF984E;
+}
+
+.modal .panel h3 {
+  font-size: 1.1em;
+  border-bottom: 1px solid #444;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+  color: #ddd;
+}
+
+/* ===================================================
+   Vergangene Tage (Past Days Styling - Warme Bronze-Variante)
+   =================================================== */
+
+/* Fremde Monate (.other-month) behalten IMMER ihre eigene Unterscheidungsfarbe */
+.calendar-day-cell.other-month {
+	background: #181818;
+	border-color: #262626;
+}
+
+/* Vergangene Tage (NUR im angezeigten Hauptmonat) */
+.calendar-day-cell:not(.other-month).past {
+	background: #211f19; /* Gedämpfter, warmer Braun-/Bronzeton passend zu Heute (#2c2920) */
+	border-color: #2b2820;
+}
+
+.calendar-day-cell:not(.other-month).past .calendar-day-number {
+	color: #8c8575;
+}
+
+.calendar-day-cell:not(.other-month).past .calendar-event-item {
+	opacity: 0.7;
+}
+
+.calendar-day-cell:not(.other-month).past:hover {
+	background: #27251e;
+}
+
+/* Event-Liste: Vergangene Datums-Trennbalken */
+.date-divider.past span {
+	color: #777;
+}
+
+.date-divider.past::before,
+.date-divider.past::after {
+	border-bottom-color: #2a2a2a;
+}
+
+/* Event-Liste: Vergangene Events */
+.event-card.past {
+    background: #211f19;
+}
+
+.event-card.past:hover {
+    background: #27251e;
+}
+
+.event-card.past .event-header-row,
+.event-card.past .event-title {
+    opacity: 0.8;
+}
+
+.event-card.past:hover .event-header-row,
+.event-card.past:hover .event-title {
+    opacity: 1;
+}
+
+/* Kalender: Vergangene Events nach Uhrzeit */
+.calendar-event-item.past {
+	opacity: 0.6;
+}
+
+/* ===================================================
+   Modal-Komponente (nach Komponentenguide)
+   =================================================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.modal-content {
+  background: #1e1e1e;
+  width: 90%;
+  max-width: 450px;
+  max-height: 85vh;
+  border-radius: 8px;
+  border: 1px solid #444;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+  padding: 15px 20px;
+  border-bottom: 1px solid #444;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #252525;
+  border-radius: 8px 8px 0 0;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.2em;
+  color: #eee;
+}
+
+.close-modal {
+  background: none;
+  border: none;
+  font-size: 1.5em;
+  color: #888;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.close-modal:hover {
+  color: #fff;
+}
+
+.modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  color: #eee;
+}
+
+/* ===================================================
+   Modal Navigations-Pfeile (Außerhalb des Modals)
+   =================================================== */
+
+.modal-nav-arrow {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	background: rgba(42, 42, 42, 0.6);
+	border: none;
+	color: #eee;
+	width: 50px;
+	height: 50px;
+	border-radius: 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	z-index: 1001;
+	transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.modal-nav-arrow:hover {
+	background: rgba(51, 51, 51, 0.8);
+	border-color: rgba(102, 102, 102, 0.8);
+	transform: translateY(-50%) scale(1.05);
+}
+
+.modal-nav-arrow.left {
+	left: 50px;
+}
+
+.modal-nav-arrow.right {
+	right: 50px;
+}
+
+.modal-nav-arrow .material-icons-outlined {
+	font-size: 30px;
+}
+
+.discord-btn {
+	background-color: #5865F2;
+	color: #ffffff;
+	border: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 500;
+	padding: 6px 12px;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+
+.discord-btn:hover {
+	background-color: #4752C4;
+}
+
+.discord-icon-wrapper {
+	background: #ffffff;
+	border-radius: 3px;
+	width: 20px;
+	height: 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+/* ===================================================
+   Event-Art Pille (Badge) Styles
+   =================================================== */
+
+.event-type-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: #eee;
+    border: 1px solid transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    cursor: default;
+}
+
+.event-type-pill.public {
+    background-color: rgba(191, 152, 78, 0.15);
+    border-color: #BF984E;
+}
+
+.event-type-pill.public:hover {
+    background-color: rgba(191, 152, 78, 0.25);
+    border-color: #d4a755;
+}
+
+.event-type-pill.intern {
+    background-color: rgba(80, 103, 124, 0.2);
+    border-color: #50677C;
+}
+
+.event-type-pill.intern:hover {
+    background-color: rgba(80, 103, 124, 0.35);
+    border-color: #647f97;
+}
+
+@keyframes discordShimmer {
+	0% {
+		background-position: -200% 0;
+	}
+	100% {
+		background-position: 200% 0;
+	}
+}
+
+.discord-skeleton {
+	background: #2b2d31;
+	background: linear-gradient(90deg, #2b2d31 0%, #3f4248 50%, #2b2d31 100%);
+	background-size: 200% 100%;
+	animation: discordShimmer 1.5s infinite linear;
+}
+
+/* ===================================================
+   Kombinierte Button-Gruppe (Split Button)
+   =================================================== */
+
+.split-btn-group {
+	display: inline-flex;
+	align-items: stretch;
+	border-radius: 4px;
+	overflow: hidden;
+	border: 1px solid #444;
+	background: #2a2a2a;
+	min-width: 0;
+}
+
+.split-btn-group button {
+	border: none;
+	border-radius: 0;
+	background: transparent;
+	color: #eee;
+	padding: 6px 12px;
+	font-size: 0.9em;
+	line-height: 1.2;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.split-btn-group button:hover {
+	background: #333;
+}
+
+.split-btn-main {
+	white-space: normal;
+	text-align: center;
+}
+
+.split-btn-side {
+	border-left: 1px solid #444 !important;
+	padding: 6px 10px !important;
+	font-size: 0.9em !important;
+	user-select: none;
+}
+
+/* Einzelner Button-Stil, wenn der Split-Teil ausgeblendet ist */
+.split-btn-group.is-single {
+	border: none;
+	background: transparent;
+	overflow: visible;
+}
+
+.split-btn-group.is-single .split-btn-main {
+	background: #2a2a2a;
+	color: #eee;
+	border: 1px solid #444;
+	padding: 6px 12px;
+	border-radius: 4px;
+	font-size: 0.9em;
+	line-height: 1.2;
+}
+
+.split-btn-group.is-single .split-btn-main:hover {
+	background: #333;
+}
+
+/* ===================================================
+   Flottenaufstellungen Übersicht Modal
+   =================================================== */
+
+.fleet-overview-modal-content {
+	max-width: 90%;
+	width: 90%;
+	height: 85vh;
+}
+
+.fleet-overview-modal-content .modal-body {
+	flex: 1;
+	min-height: 0;
+}
+
+.fleet-overview-footer {
+	padding: 15px 20px;
+	border-top: 1px solid #444;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	flex-shrink: 0;
+}
+
+.fleet-setup-entry {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px;
+	background: #2d2d2d;
+	border: 1px solid #444;
+	border-radius: 4px;
+	margin-bottom: 8px;
+	transition: background-color 0.2s ease;
+}
+
+.fleet-setup-entry:last-child {
+	margin-bottom: 0;
+}
+
+.fleet-setup-entry:hover {
+	background: #3d3d3d;
+}
+
+.fleet-setup-info {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	flex: 1;
+	gap: 2px;
+	min-width: 0;
+}
+
+.fleet-setup-name {
+	flex: 1;
+	color: #eee;
+	font-weight: bold;
+	text-align: left;
+	word-break: break-word;
+}
+
+.fleet-setup-details {
+	font-size: 0.75em;
+	color: rgba(255, 255, 255, 0.5);
+	text-align: left;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	width: 100%;
+}
+
+.fleet-overview-empty {
+	color: #888;
+	font-size: 0.9em;
+	text-align: center;
+	padding: 24px 12px;
+}
+
+.fleet-setup-link-btn {
+	flex-shrink: 0;
+	margin-left: 12px;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	background: transparent;
+	border: none;
+	border-radius: 4px;
+	color: #ffffff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.fleet-setup-link-btn:hover {
+	background: rgb(44, 41, 32);
+	color: rgb(191, 152, 78);
+}
+
+.fleet-setup-link-btn .material-icons-outlined {
+	font-size: 20px;
+}
+
+/* Zustand für durchgestrichene Kette (Verknüpfung lösen) */
+.fleet-setup-link-btn.is-unlinked {
+	color: #B63F37;
+}
+
+.fleet-setup-link-btn.is-unlinked:hover {
+	background: #3A1D1B;
+	color: #E4736C;
+}
+
+/* Zustand für durchgestrichene Kette (Verknüpfung lösen) */
+.fleet-setup-link-btn.is-unlinked {
+	color: #B63F37;
+}
+
+.fleet-setup-link-btn.is-unlinked:hover {
+	background: #3A1D1B;
+	color: #E4736C;
+}
+
+/* Ausgegrauter Zustand, wenn das aktuelle Event bereits verknüpft ist */
+.fleet-setup-link-btn.is-disabled,
+.fleet-setup-link-btn:disabled {
+	color: #666666;
+	opacity: 0.75;
+	cursor: not-allowed;
+	pointer-events: none;
+	background: transparent;
+}
+
+.fleet-setup-link-btn .material-icons-outlined {
+	font-size: 20px;
+}
+
+.fleet-overview-header-left {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.fleet-filter-dropdown-wrapper {
+	position: relative;
+	display: inline-block;
+}
+
+.fleet-filter-btn {
+	background: #2a2a2a;
+	border: 1px solid #444;
+	border-radius: 4px;
+	padding: 5px 10px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: #eee;
+	font-size: 0.85em;
+	cursor: pointer;
+	transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.fleet-filter-btn:hover {
+	background: #333;
+	border-color: #555;
+}
+
+.fleet-filter-btn[aria-expanded="true"] {
+	border-color: #BF984E;
+	background: #1c1c1c;
+}
+
+.fleet-filter-label {
+	color: #a9a9a9;
+}
+
+.fleet-filter-value {
+	color: #eee;
+	font-weight: 500;
+}
+
+.fleet-filter-chevron {
+	font-size: 18px;
+	color: #a9a9a9;
+	transition: transform 0.2s ease;
+}
+
+.fleet-filter-btn[aria-expanded="true"] .fleet-filter-chevron {
+	transform: rotate(180deg);
+	color: #BF984E;
+}
+
+.fleet-filter-menu {
+	position: absolute;
+	top: calc(100% + 6px);
+	left: 0;
+	min-width: 190px;
+	background: #1e1e1e;
+	border: 1px solid #444;
+	border-radius: 6px;
+	padding: 4px 0;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+	display: none;
+	z-index: 1200;
+}
+
+.fleet-filter-menu.show {
+	display: block;
+}
+
+.fleet-filter-option {
+	padding: 8px 12px;
+	font-size: 0.85em;
+	color: #e0e0e0;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.fleet-filter-option:hover {
+	background: #2a2a2a;
+	color: #fff;
+}
+
+.fleet-filter-option.selected {
+	color: #BF984E;
+	font-weight: bold;
+	background: rgba(191, 152, 78, 0.12);
+}
+
+#copyEventLinkBtn {
+	width: auto;
+	padding: 6px 10px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #eee;
+	background: #2a2a2a;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+#copyEventLinkBtn .material-icons-outlined {
+	font-size: 18px;
+}
+
+#copyEventLinkBtn.is-copied {
+	background-color: rgba(191, 152, 78, 0.2);
+	border-color: #BF984E;
+	color: #BF984E;
+}
+
+#copyEventLinkBtn:hover:not(.is-copied) {
+	background: #333;
+	border-color: #444;
+	color: #eee;
+}
+
+#copyEventLinkBtn.is-copied,
+#copyEventLinkBtn.is-copied:hover {
+	background-color: rgba(191, 152, 78, 0.2);
+	border-color: #BF984E;
+	color: #BF984E;
+}
+
+.fleet-setup-title-row {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 8px;
+	max-width: 100%;
+}
+
+.fleet-setup-name {
+	color: #eee;
+	font-weight: bold;
+	text-align: left;
+	word-break: break-word;
+}
+
+.fleet-setup-event-link {
+	color: #BF984E;
+	font-size: 0.85em;
+	font-weight: 600;
+	white-space: nowrap;
+}

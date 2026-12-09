@@ -1,0 +1,1117 @@
+/* styles.css[cite: 2] */
+.hidden {
+    display: none !important; 
+}
+
+.clear-input-touched {
+    display: inline-block !important;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #121212;
+  color: #e0e0e0;
+  display: flex;
+  height: 100vh;        /* Geändert von min-height: 100vh */
+  overflow: hidden;     /* Verhindert das Scrollen der gesamten Seite */
+  flex-direction: column;
+}
+
+h1 {
+	margin:0;
+}
+
+h2, h3 { margin-top: 0; }
+
+header {
+  padding: 20px 20px 0px 20px;
+  background: #121212;
+}
+
+.header-wrapper {
+    padding: 0px 20px 0px 0px;
+    background: #1c1c1c;
+    border: 1px solid #444;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.header-wrapper #fleetName-wrapper.no-fleet {
+  max-width: 150px;
+  margin: 0 auto;
+}
+
+#fleetName-wrapper.no-fleet #newFleetBtn {
+  border-radius: 4px;
+  flex: 1;
+}
+
+.header-left-btn {
+  padding-top: 12px;
+  padding-left: 20px;
+  padding-bottom: 12px;
+  padding-right: 20px;
+  position: relative;
+  z-index: 500;
+  transition: background 0.2s;
+  border-radius: 6px;
+}
+  
+.header-left-btn:hover {
+  background: #2a2a2a;
+  cursor: pointer;
+}
+  
+.header-left-btn:has(.header-dropdown-menu.show) {
+  background: #2a2a2a;
+  border-right: 1px solid #444;
+  border-radius: 6px 6px 0px 0px;
+}
+  
+.header-wrapper:has(.header-left-btn .header-dropdown-menu.show) {
+  border-radius: 6px 6px 0px 0px;
+}
+  
+.header-dropdown-menu {
+  position: absolute;
+  top: calc(100%);
+  left: -1px;
+  min-width: calc(100%);
+  width: max-content;
+  background: #1e1e1e;
+  border-right: 1px solid #444;
+  border-bottom: 1px solid #444;
+  border-left: 1px solid #444;
+  border-radius: 0 0 6px 6px;
+  padding: 6px 0;
+  display: none;
+  z-index: 999;
+}
+
+/* Sichtbarkeit */
+.header-dropdown-menu.show {
+  display: block;
+}
+
+/* Eintrag */
+.header-dropdown-menu .dropdown-item {
+  padding: 10px 14px;
+  font-size: 0.9em;
+  cursor: pointer;
+  color: #e0e0e0;
+}
+
+.header-dropdown-menu .dropdown-item:hover {
+  background: #2a2a2a;
+}
+
+.delete-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    color: #B63F37;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.delete-btn .material-icons-outlined {
+    font-size: 20px;
+}
+
+.delete-btn:hover {
+    background: #3A1D1B;
+    color: #E4736C;
+}
+
+.title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.title-block div {
+  font-size: 0.75em;
+  color: rgba(255,255,255,0.5);
+  margin-top: 2px;
+}
+
+.top-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  flex: 1;
+  min-height: 0;        /* Zwingt den Container, sich in den verfügbaren Platz einzupassen */
+  box-sizing: border-box;
+}
+
+.panel {
+  background: #1c1c1c;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 15px;
+  flex: 1;
+  overflow-y: auto;     /* Erzeugt den Scrollbalken direkt im Panel */
+  min-height: 0;        /* Erlaubt dem Panel, kleiner zu werden und intern zu scrollen */
+}
+
+input, button {
+  background: #2a2a2a;
+  color: #eee;
+  border: 1px solid #444;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  transition: background-color 0.2s;
+}
+input:hover {
+	background: #1c1c1c;
+}
+
+button:hover {
+  background: #333;
+  cursor: pointer;
+}
+
+/* CREW */
+.crew-panel {
+  flex: 0.5;
+  max-width: 400px;
+}
+
+.crew-add-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.crew-name-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+}
+
+#crewName {
+  width: 100%;
+  padding-right: 28px;
+  box-sizing: border-box;
+}
+
+.clear-btn {
+  position: absolute;
+  right: -3px;
+  background: none;
+  color: #aaa;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  height: 100%;
+  display: none;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.clear-btn:hover {
+  color: #fff;
+  background: none;
+}
+
+.crew-list {
+  min-height: 50px;
+  border: 2px dashed #444;
+  padding: 5px;
+}
+
+/* Crew entries */
+.crew-member {
+  padding: 5px 8px;
+  background: #2d2d2d;
+  border: 1px solid #444;
+  border-radius: 4px;
+  margin: 4px 0;
+  cursor: grab;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 27px;
+  box-sizing: border-box;
+}
+
+.crew-member > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.crew-member.manual-crew {
+  background: #707070;
+  color: black;
+}
+
+.crew-member button {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+.crew-member:hover button {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.input-label {
+  margin-left: auto;           /* Schiebt Label und Eingabefeld nach rechts */
+  font-size: 0.75em;            /* Dünnere/kleinere Schrift für Dezentheit */
+  color: rgba(255, 255, 255, 0.45); /* Dezentere Farbe als Hinweistext */
+  user-select: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.output-label {
+  margin-left: 0;
+}
+
+.role-input {
+  margin-left: 0;              
+  width: 90px;                 /* Grundbreite leicht reduziert */
+  max-width: 120px;
+  min-width: 0;                /* Erlaubt Flexbox das Verkleinern bei Platzmangel */
+  box-sizing: border-box;      /* Padding/Border innerhalb der Breite berechnen */
+  flex-shrink: 1;              /* Feld passt sich flexibel an */
+  font-size: 0.8em;
+  padding: 2px 4px;
+  background: #3a3a3a;
+  border: 1px solid #444;
+  border-radius: 3px;
+}
+
+.crew-member .input-label ~ .delete-btn {
+  margin-left: 0;
+}
+
+/* FLEETS */
+.fleet-add-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.fleet-add-row input {
+    flex: 1;              /* volle Breite */
+}
+
+.fleet-add-row.top-row {
+    width: 474px;
+}
+
+#fleetOverview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.fleet-block {
+  flex: 0 0 350px;
+  min-width: 450px;
+  background: #151515;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.fleet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.ship-block {
+  margin-top: 12px;
+  background: #202020;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 10px;
+  cursor: grab;
+}
+
+.crew-dropzone {
+  margin-top: 10px;
+  background: #262626;
+  border: 2px dashed #555;
+  padding: 10px;
+  min-height: 40px;
+  cursor: auto;
+}
+
+/* Action buttons (Flotte / Schiff) */
+.fleet-block > button,
+.ship-block > button {
+  background: #e02e2a;
+  color: #fff;
+  border: none;
+}
+.fleet-block > button:hover,
+.ship-block > button:hover {
+  background: #911e1b;
+}
+
+input.error {
+	border: 2px dashed #e02e2a;
+}
+
+.error-text {
+	position: absolute;
+	left: 0;
+	top: 100%;
+	margin-top: 4px;
+	font-size: 0.8em;
+	color: #e02e2a;
+	display: none;
+}
+
+.error-text.show {
+	display: block;
+}
+
+@keyframes shake {
+	0%   { transform: translateX(0); }
+	20%  { transform: translateX(-4px); }
+	40%  { transform: translateX(4px); }
+	60%  { transform: translateX(-4px); }
+	80%  { transform: translateX(4px); }
+	100% { transform: translateX(0); }
+}
+
+.error-text.shake {
+	animation: shake 0.35s ease;
+}
+
+/*CSS-Trick, um das Edge-togglePw-Icon auszublenden*/
+input::-ms-reveal {
+	display: none;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal .panel {
+  text-align: center;
+  min-width: 300px;
+  max-width: 0%;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.danger-btn {
+  background: #e02e2a;
+  border: 1px solid #b0201d;
+}
+
+.danger-btn:hover {
+  background: #b0201d;
+}
+
+.input-with-button #fleetListBtn {
+  flex: 0 0 40px;
+  min-width: 40px;
+  padding: 7.5px 0;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #444;
+	border-left-width: 1px;
+	border-left-style: solid;
+	border-left-color: rgb(68, 68, 68);
+	border-right-width: 1px;
+	border-right-style: solid;
+	border-right-color: rgb(68, 68, 68);
+  border-radius: 0 0 0 0;
+  margin: 0;
+  cursor: pointer;
+  border-left: 1px solid rgba(255,255,255,0.06);
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+
+.input-with-button #newFleetBtn {
+  flex: 0 0 40px;
+  min-width: 40px;
+  padding: 7.5px 0;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #444;
+	border-left-width: 1px;
+	border-left-style: solid;
+	border-left-color: rgb(68, 68, 68);
+  border-radius: 0 4px 4px 0;
+  margin: 0;
+  cursor: pointer;
+  border-left: 1px solid rgba(255,255,255,0.06);
+}
+
+.input-with-button input {
+  color: #eee;
+  border: 1px solid #444;
+	border-right-width: 1px;
+	border-right-style: solid;
+	border-right-color: rgb(68, 68, 68);
+  border-right: none;
+  padding: 8px;
+  border-radius: 4px 0 0 4px;
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.input-with-button {
+  display: flex;
+  width: 100%;
+  max-width: 30%;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #BF984E;
+  background: #1c1c1c;
+}
+
+#fleetName-wrapper:has(input:focus) #fleetListBtn {
+  border-top-color: #BF984E;
+  border-bottom-color: #BF984E;
+}
+
+#fleetName-wrapper:has(input:focus) #newFleetBtn {
+  border-right-color: #BF984E;
+  border-top-color: #BF984E;
+  border-bottom-color: #BF984E;
+}
+
+.no-fleet-message {
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2em;
+  color: #aaa;
+  text-align: center;
+  height: 100%;
+}
+
+/* FLEET LIST MODAL */
+.list-panel {
+  min-width: 400px;
+  max-width: 90%;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.close-modal-btn {
+  display: block;
+  position: static;
+  font-size: 24px;
+  color: #aaa;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.close-modal-btn:hover {
+  color: #fff;
+}
+
+.fleet-list-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background: #2d2d2d;
+  border: 1px solid #444;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.fleet-list-entry:hover {
+  background: #3d3d3d !important;
+}
+
+.fleet-list-name {
+  flex: 1;
+  cursor: pointer;
+  color: #eee;
+  font-weight: bold;
+  text-align: left;
+}
+
+
+#fleetListModal .panel {
+  height: 100%;
+  max-height: 85vh;
+  max-width: 90%;
+}
+
+.fleet-list-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fleet-list-details {
+  font-size: 0.75em;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.activeEntry .fleet-list-name::after {
+  content: "Aktiv";
+  color: #28a745; 
+  font-weight: bold;
+  font-size: 0.85em;
+  margin-left: 8px;
+}
+
+/* Blendet alle administrativen und schreibenden Buttons aus */
+body.restricted-mode #fleetName-wrapper,
+body.restricted-mode #importBtn,
+body.restricted-mode #resetBtn,
+body.restricted-mode .crew-add-row,
+body.restricted-mode .top-row,
+body.restricted-mode .delete-btn,
+body.restricted-mode .fleet-add-row {
+    display: none !important;
+}
+
+
+/* Ändert den Mauszeiger und blockiert Mausklicks auf die Eingabefelder */
+body.restricted-mode input {
+    cursor: not-allowed;
+    pointer-events: none; /* Verhindert Klicks in das Feld */
+}
+
+/* Stellt sicher, dass der Cursor auch bei per HTML deaktivierten Feldern greift */
+body.restricted-mode .fleet-add-row,
+body.restricted-mode .crew-add-row,
+body.restricted-mode #fleetName-wrapper {
+    cursor: not-allowed;
+}
+
+body.restricted-mode .role-input {
+	pointer-events: auto;
+	cursor: auto;
+}
+
+.online-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #a9a9a9;
+	height: 32px;
+	border-radius: 4px;
+	font-size: 14px;
+	font-weight: 500;
+	cursor: default;
+	user-select: none;
+}
+
+.sighting-tooltip {
+    position: fixed;
+    background: #1e1e1e;
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    pointer-events: none;
+    color: #eee;
+    font-size: 0.85em;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tooltip-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+#logoutBtn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    color: #a9a9a9;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#logoutBtn .material-icons-outlined {
+    font-size: 20px;
+}
+
+#logoutBtn:hover {
+    background: #3A1D1B;
+    color: #E4736C;
+}
+
+#onlineCount:hover {
+	color: #eee;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+#resetBtn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    color: #a9a9a9;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#resetBtn .material-icons-outlined {
+    font-size: 20px;
+}
+
+#resetBtn:hover {
+    background: #2a2a2a;
+    color: #eee;
+}
+
+#importBtn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    color: #a9a9a9;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#importBtn .material-icons-outlined {
+    font-size: 20px;
+}
+
+#importBtn:hover {
+    background: #2a2a2a;
+    color: #eee;
+}
+
+#exportBtn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    color: #a9a9a9;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#exportBtn .material-icons-outlined {
+    font-size: 20px;
+}
+
+#exportBtn:hover {
+    background: #2a2a2a;
+    color: #eee;
+}
+
+/* Scrollbar-Styling für Chrome, Edge und Safari */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1c1c1c;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+  border: 2px solid #1c1c1c; /* Erzeugt einen sauberen Abstand zum Track */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Für Firefox (optional) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #444 #1c1c1c;
+}
+
+/* Anpassung des Fleet List Modals im neuen Design bei gleichbleibender Größe */
+#fleetListModal .panel.modal-content,
+.list-panel.modal-content {
+  width: 90% !important;
+  height: 85vh !important;
+  max-width: 90% !important;
+  max-height: 85vh !important;
+  background: #1e1e1e;
+  border-radius: 8px;
+  border: 1px solid #444;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  color: #eee;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+}
+
+#fleetListModal .modal-header {
+  padding: 15px 20px;
+  border-bottom: 1px solid #444;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #252525;
+  border-radius: 8px 8px 0 0;
+  margin-bottom: 0;
+}
+
+#fleetListModal .modal-header h2,
+#fleetListModal .modal-header h3 {
+  margin: 0;
+  font-size: 1.2em;
+}
+
+#fleetListModal .close-modal {
+  background: none;
+  border: none;
+  font-size: 1.5em;
+  color: #888;
+  padding: 0;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#fleetListModal .close-modal:hover {
+  color: #fff;
+  background: none;
+}
+
+#fleetListModal .modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal .panel h3 {
+  font-size: 1.1em;
+  border-bottom: 1px solid #444;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+  color: #ddd;
+}
+
+.inline-leader-btn {
+	background: transparent;
+	border: 1px solid transparent;
+	color: #a9a9a9;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 3px;
+	cursor: pointer;
+	flex-shrink: 0;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s, background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.crew-member:hover .inline-leader-btn {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.inline-leader-btn:hover {
+	background: #2a2a2a;
+	color: #eee;
+	border-color: #444;
+}
+
+.inline-leader-btn.is-leader {
+	opacity: 1;
+	pointer-events: auto;
+	color: #BF984E;
+	border-color: transparent;
+	background: transparent;
+}
+
+.inline-leader-btn.is-leader:hover {
+	background: #25231c;
+	border-color: #BF984E;
+	color: #d4aa59;
+}
+
+.leader-badge {
+	display: inline-flex;
+	align-items: center;
+	color: #BF984E;
+	flex-shrink: 0;
+}
+
+.edit-btn {
+	background: transparent;
+	border: none;
+	padding: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 4px;
+	color: #a9a9a9;
+	cursor: pointer;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.edit-btn .material-icons-outlined {
+	font-size: 20px;
+}
+
+.edit-btn:hover {
+	background: #2a2a2a;
+	color: #eee;
+}
+
+.fleet-block:hover .edit-btn,
+.ship-block:hover .edit-btn {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+#editNameModal input {
+	background: #2a2a2a;
+	color: #eee;
+	border: 1px solid #444;
+	padding: 8px 12px;
+	border-radius: 4px;
+	font-size: 0.95em;
+}
+
+#editNameModal input:focus {
+	border-color: #BF984E;
+	background: #1c1c1c;
+	outline: none;
+}
+
+
+.inline-name-input {
+	background: transparent;
+	border: 1px solid transparent;
+	color: inherit;
+	font: inherit;
+	padding: 4px 6px;
+	border-radius: 4px;
+	flex: 1;
+	min-width: 0;
+	transition: background-color 0.2s, border-color 0.2s;
+}
+
+.fleet-name-input {
+	font-size: 1.17em;
+	font-weight: bold;
+}
+
+.ship-name-input {
+	font-weight: bold;
+}
+
+.inline-name-input:hover:not(:disabled) {
+	background: #2a2a2a;
+	border-color: #444;
+	cursor: text;
+}
+
+.inline-name-input:focus {
+	background: #1c1c1c;
+	border-color: #BF984E;
+	outline: none;
+}
+
+.inline-name-input:disabled {
+	background: transparent;
+	border-color: transparent;
+	color: inherit;
+	cursor: default;
+	pointer-events: none;
+}
+
+.ship-block .role-input {
+	background: transparent;
+	border: 1px solid transparent;
+	color: inherit;
+	transition: background-color 0.2s, border-color 0.2s;
+}
+
+.ship-block .role-input::placeholder {
+	color: transparent;
+	transition: color 0.2s;
+}
+
+.ship-block .crew-member:hover .role-input,
+.ship-block .role-input:hover,
+.ship-block .role-input:focus {
+	background: #3a3a3a;
+	border: 1px solid #444;
+}
+
+.ship-block .crew-member:hover .role-input::placeholder,
+.ship-block .role-input:hover::placeholder,
+.ship-block .role-input:focus::placeholder {
+	color: #888;
+}
+
+
+.combobox { 
+    position: relative; 
+    width: 100%; 
+    flex: 1;
+}
+
+.combobox input { 
+    padding: 8px; 
+    border: 1px solid #444; 
+    border-radius: 4px; 
+    width: 100%; 
+    background: #242424; 
+    color: #eee; 
+    box-sizing: border-box; 
+}
+
+.suggestions {
+    position: absolute; 
+    left: 0; 
+    right: 0; 
+    top: calc(100% + 4px);
+    background: #1b1b1b; 
+    border: 1px solid #333; 
+    border-radius: 4px;
+    max-height: 220px; 
+    overflow: auto; 
+    z-index: 9999;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+.suggestions [hidden] { 
+    display: none; 
+}
+
+.suggestion { 
+    padding: 8px 10px; 
+    cursor: pointer; 
+    color: #888; 
+    font-size: 0.9em; 
+}
+
+.suggestion[aria-selected="true"], .suggestion:hover { 
+    background: #2a2a2a; 
+    color: #eee; 
+}
+
+mark { 
+    background: transparent; 
+    color: #eee; 
+    font-weight: 700; 
+}
+
+#switchSetupModal .panel {
+	max-width: 440px;
+	width: 90%;
+}
+
+.fleet-list-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	flex-shrink: 0;
+	margin-left: 12px;
+}
+
+.fleet-setup-linked-indicator {
+	flex-shrink: 0;
+	width: 32px;
+	height: 32px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #ffffff;
+	user-select: none;
+	cursor: default;
+}
+
+.fleet-setup-linked-indicator .material-icons-outlined {
+	font-size: 20px;
+	line-height: 1;
+}

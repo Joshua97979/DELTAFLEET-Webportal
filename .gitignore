@@ -1,0 +1,16 @@
+# Firebase & Node
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+database-debug.log
+node_modules/
+
+# Backup-Ordner (inkl. aller mehrfach vorhandenen Unterordner)
+**/Backups/
+Backups/
+**/Backups (nur von Startseite)/
+Backups (nur von Startseite)/
+**/config_Backup/
+config_Backup/

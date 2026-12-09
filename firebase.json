@@ -1,0 +1,39 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+	  "**/Backups/**",
+	  "**Backups (nur von Startseite)/**",
+	  "**/local-auth.js",
+	  "deploy.bat"
+    ],
+    "rewrites": [
+      {
+        "source": "/FleetPlanner/**",
+        "destination": "/FleetPlanner/index.html"
+      },
+      {
+        "source": "/FleetPlanner/**",
+        "destination": "/FleetPlanner/index.html"
+      },
+      {
+        "source": "/ReconBericht/**",
+        "destination": "/ReconBericht/index.html"
+      },
+	  {
+		"source": "/Events_und_Kalender/**",
+        "destination": "/Events_und_Kalender/index.html"
+	  },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "database": {
+    "rules": "database.rules.json"
+  }
+}

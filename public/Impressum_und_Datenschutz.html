@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impressum & Datenschutz · Delta Fleet</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #121212;
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1, h2, h3 {
+            color: #e0e0e0;
+            margin-top: 0;
+        }
+
+        .panel {
+            background: #1c1c1c;
+            border: 1px solid #444;
+            border-radius: 6px;
+            padding: 30px;
+            width: 100%;
+            max-width: 800px;
+            box-sizing: border-box;
+        }
+
+        a {
+            color: #e0e0e0;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #444;
+            margin: 20px 0;
+        }
+
+        code {
+            background: #2a2a2a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            color: rgb(179, 152, 71);
+            font-family: monospace;
+        }
+
+        ul {
+            padding-left: 20px;
+            color: #aaa;
+        }
+
+        strong {
+            color: #d0d0d0;
+        }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        
+        <!-- Zurück-Button -->
+        <div style="margin-bottom: 20px;">
+            <a href="index.html" style="font-size: 0.9em; display: inline-flex; align-items: center; gap: 6px;">
+                &larr; Zurück zum Login
+            </a>
+        </div>
+
+        <h1 style="margin-bottom: 5px; font-size: 1.8em;">Rechtliche Hinweise</h1>
+        <p style="color: #aaa; font-size: 0.9em; margin-bottom: 20px;">Impressum und Datenschutzerklärung für die interne Clan-Webseite.</p>
+
+        <hr>
+
+        <!-- Impressum Sektion -->
+        <section style="margin-bottom: 30px;">
+            <h2 style="color: #e0e0e0; font-size: 1.3em; margin-bottom: 15px;">Impressum</h2>
+            
+            <div style="color: #d0d0d0; font-size: 0.9em; line-height: 1.6;">
+                <p style="font-weight: bold; margin-bottom: 5px;">Angaben gemäß § 5 TMG / DDG:</p>
+                <p style="margin-top: 0; margin-bottom: 15px;">
+                    [Vollständiger Name / DELTAFLEET-Webportal]<br>
+                    [Musterstraße 123]<br>
+                    [12345 Musterstadt]
+                </p>
+
+                <p style="font-weight: bold; margin-bottom: 5px;">Kontakt:</p>
+                <p style="margin-top: 0;">
+                    Discord: <span style="color: rgb(179, 152, 71); font-family: monospace;">Joshua9797</span> (Benutzer-ID: <span style="color: rgb(179, 152, 71); font-family: monospace;">235473518748368897</span>)
+                </p>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- Datenschutzerklärung Sektion -->
+        <section style="color: #d0d0d0; font-size: 0.9em; line-height: 1.6;">
+            <h2 style="color: #e0e0e0; font-size: 1.3em; margin-bottom: 15px;">Datenschutzerklärung</h2>
+
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div>
+                    <h3 style="font-weight: bold; margin-bottom: 5px;">1. Verantwortlicher</h3>
+                    <p style="margin: 0;">Verantwortlich für die Datenverarbeitung auf dieser Website ist der oben im Impressum genannte Betreiber.</p>
+                </div>
+
+                <div>
+                    <h3 style="font-weight: bold; margin-bottom: 5px;">2. Hosting & Infrastruktur (Google Firebase)</h3>
+                    <p style="margin: 0;">Diese Website nutzt Google Firebase zur Bereitstellung der Authentifizierung, der Echtzeitdatenbank und des Hostings. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Wenn Sie sich anmelden, werden Daten auf Servern von Google in der EU (Region: <code style="background: #2a2a2a; padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: rgb(179, 152, 71);">europe-west1</code>) verarbeitet.</p>
+                </div>
+
+                <div>
+                    <h3 style="font-weight: bold; margin-bottom: 5px;">3. Erhebung und Speicherung personenbezogener Daten</h3>
+                    <p style="margin: 0 0 10px 0;">Beim Betrieb und der Nutzung der Clan-Plattform werden folgende Daten verarbeitet:</p>
+                    <ul style="margin: 0; display: flex; flex-direction: column; gap: 6px;">
+                        <li><strong>Zugangsdaten:</strong> Ihre E-Mail-Adresse und das Passwort zur Absicherung der Authentifizierung (Firebase Auth).</li>
+                        <li><strong>Profilinformationen:</strong> Ihr frei gewählter Anzeigename (<code>displayName</code>) und zugewiesene Benutzergruppen (z.B. User, Admin, Fleet, Recon).</li>
+                        <li><strong>Metadaten:</strong> Zeitpunkt der Account-Erstellung (<code>createdAt</code>) und Zeitpunkt der letzten Anmeldung (<code>lastLogin</code>).</li>
+                        <li><strong>Präsenzerfassung & Bereichs-Status:</strong> Zur Koordinierung der Zusammenarbeit wird während Ihrer Sitzung temporär Ihr Aufenthaltsort (aktiver Bereich/Seite) sowie Ihr Online-Status in der Datenbank erfasst, um anderen Nutzern in demselben Bereich die Anzahl und Identität der anwesenden Personen anzuzeigen. Die Daten werden beim Verlassen der Seite bzw. beim Logout automatisch wieder entfernt.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 style="font-weight: bold; margin-bottom: 5px;">4. Zweck der Datenverarbeitung</h3>
+                    <p style="margin: 0;">Die Verarbeitung dieser Daten erfolgt zum Zweck der internen Organisation, der Benutzerverwaltung, der Rechtevergabe, der sicheren Authentifizierung sowie der Echtzeit-Zusammenarbeit innerhalb des Spiele-Clans.</p>
+                </div>
+
+                <div>
+                    <h3 style="font-weight: bold; margin-bottom: 5px;">5. Ihre Rechte</h3>
+                    <p style="margin: 0;">Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger sowie den Zweck der Datenverarbeitung. Da es sich um eine geschlossene Clan-Plattform handelt, können Sie bei Löschungswünschen oder Fragen direkt Kontakt über Discord (<span style="font-family: monospace; color: rgb(179, 152, 71);">Joshua9797</span>) aufnehmen.</p>
+                </div>
+            </div>
+        </section>
+
+        <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #444; text-align: center; font-size: 0.8em; color: #777;">
+            &copy; DELTAFLEET-Webportal. Alle Rechte vorbehalten.
+        </div>
+    </div>
+</body>
+</html>

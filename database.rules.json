@@ -1,0 +1,376 @@
+{
+	"rules": {
+		"users": {
+			// Jeder eingeloggte Nutzer darf die Benutzerliste grundsätzlich lesen (wichtig für den Flottenplaner)
+			".read": "auth != null",
+			"$uid": {
+				// Jeder darf sein eigenes Profil lesen, Admins alle
+				".read": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('groups').child('Admin').val() === true)",
+				".write": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('groups').child('Admin').val() === true)",
+				
+				"loginname": {
+					".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+				},
+				"displayName": {
+					".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+				},
+				"email": {
+					".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 150 && newData.val().matches(/^[^<>]*$/))"
+				},
+				"createdAt": {
+					".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+				},
+				"lastLogin": {
+					".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+				},
+				
+				"groups": {
+					// Nur Admins dürfen die Gruppen anderer sehen oder ändern
+					".read": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('groups').child('Admin').val() === true)",
+					
+					// Erlaube dem Nutzer, seine eigene Gruppe zu initialisieren/aktualisieren, solange keine Admin/Fleet/Recon-Rechte unberechtigt gesetzt werden
+					".validate": "auth.uid === $uid && newData.child('User').val() === true && (!newData.hasChild('Admin') || newData.child('Admin').val() === false) && (!newData.hasChild('Fleet') || newData.child('Fleet').val() === false) && (!newData.hasChild('Recon') || newData.child('Recon').val() === false) || root.child('users').child(auth.uid).child('groups').child('Admin').val() === true",
+
+					"User": {
+						".validate": "newData.isBoolean()"
+					},
+					"Admin": {
+						".validate": "newData.isBoolean()"
+					},
+					"Fleet": {
+						".validate": "newData.isBoolean()"
+					},
+					"Recon": {
+						".validate": "newData.isBoolean()"
+					},
+					"$other": { ".validate": false }
+				}
+			}
+		},
+		"benutzerverwaltung": {
+			"presence": {
+				".read": "auth != null",
+				"$uid": {
+					".write": "auth != null && auth.uid === $uid",
+					"displayName": {
+						".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+					},
+					"lastActive": {
+						".validate": "newData.isNumber()"
+					},
+					"$other": { ".validate": false }
+				}
+			}
+		},
+		"fleetplanner": {
+			".read": "auth != null",
+			// Hauptregel: Voller Schreibzugriff nur für Admin- oder Fleet-Mitglieder
+			".write": "auth != null && (root.child('users').child(auth.uid).child('groups').child('Admin').val() === true || root.child('users').child(auth.uid).child('groups').child('Fleet').val() === true)",
+			
+			// Ausnahme 1: Jeder darf die aktive Aufstellung wechseln
+			"activeSetupId": { 
+				".write": "auth != null",
+				".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+			},
+			
+			"setups": {
+				"$setupId": {
+					".validate": "newData.hasChildren(['id', 'name', 'createdAt'])",
+					"id": {
+						".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+					},
+					"name": {
+						".validate": "newData.isString() && newData.val().length <= 150 && newData.val().matches(/^[^<>]*$/)"
+					},
+					"createdAt": {
+						".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+					},
+					"creatorName": {
+						".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/))"
+					},
+					"updatedAt": { 
+						".write": "auth != null",
+						".validate": "newData.isNumber() || (newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/))"
+					},
+					"crew": {
+						"$crewId": {
+							"id": {
+								".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+							},
+							"name": {
+								".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+							},
+							// Bedingung: Admin/Fleet ODER eigener Account ODER manuelles Crew-Mitglied ohne User-Eintrag
+							"ship": { 
+								".write": "auth != null && (root.child('users').child(auth.uid).child('groups').child('Admin').val() === true || root.child('users').child(auth.uid).child('groups').child('Fleet').val() === true || $crewId === auth.uid || !root.child('users').child($crewId).exists())",
+								".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/))"
+							},
+							"assigned": { 
+								".write": "auth != null && (root.child('users').child(auth.uid).child('groups').child('Admin').val() === true || root.child('users').child(auth.uid).child('groups').child('Fleet').val() === true || $crewId === auth.uid || !root.child('users').child($crewId).exists())",
+								".validate": "!newData.exists() || newData.isBoolean()"
+							},
+							"role": { 
+								".write": "auth != null",
+								".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/))"
+							},
+							"request": { 
+								".write": "auth != null",
+								".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/))"
+							},
+							// Leader darf von normalen Nutzern nur entfernt (gelöscht) werden, aber nicht aktiv gesetzt
+							"leader": {
+								".write": "auth != null && (root.child('users').child(auth.uid).child('groups').child('Admin').val() === true || root.child('users').child(auth.uid).child('groups').child('Fleet').val() === true || (!newData.exists() && ($crewId === auth.uid || !root.child('users').child($crewId).exists())))",
+								".validate": "!newData.exists() || newData.isBoolean()"
+							},
+							"$other": { ".validate": false }
+						}
+					},
+					"fleets": {
+						"$fleetId": {
+							".validate": "newData.hasChildren(['id', 'name'])",
+							"id": {
+								".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+							},
+							"name": {
+								".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+							},
+							"ships": {
+								"$shipId": {
+									".validate": "newData.hasChildren(['id', 'name'])",
+									"id": {
+										".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+									},
+									"name": {
+										".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+									},
+									"crew": { 
+										".write": "auth != null",
+										"$crewId": {
+											// Auch hier die gleiche Berechtigungsprüfung für den Eintrag in der Schiffs-Crew
+											".write": "auth != null && (root.child('users').child(auth.uid).child('groups').child('Admin').val() === true || root.child('users').child(auth.uid).child('groups').child('Fleet').val() === true || $crewId === auth.uid || !root.child('users').child($crewId).exists())",
+											".validate": "!newData.exists() || newData.isBoolean()"
+										}
+									},
+									"$other": { ".validate": false }
+								}
+							},
+							"$other": { ".validate": false }
+						}
+					},
+					"$other": { ".validate": false }
+				}
+			},
+			"presence": {
+				".read": "auth != null",
+				"$uid": {
+					".write": "auth != null && auth.uid === $uid",
+					"displayName": {
+						".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+					},
+					"lastActive": {
+						".validate": "newData.isNumber()"
+					},
+					"$other": { ".validate": false }
+				}
+			}
+		},
+		"reconBericht": {
+			".read": "auth != null",
+			".write": "auth != null && (root.child('users').child(auth.uid).child('groups').child('Admin').val() === true || root.child('users').child(auth.uid).child('groups').child('Recon').val() === true)",
+			
+			"data": {
+				"locations": {
+					"$locId": {
+						".validate": "newData.hasChildren(['id', 'name', 'createdAt'])",
+						"id": {
+							".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+						},
+						"name": {
+							".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+						},
+						"planet": {
+							".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/))"
+						},
+						"createdAt": {
+							".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+						},
+						"updatedAt": {
+							".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+						},
+						"sightings": {
+							"$sightingId": {
+								".validate": "newData.hasChildren(['id', 'timestamp'])",
+								"id": {
+									".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+								},
+								"ship": {
+									".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 70 && newData.val().matches(/^[^<>]*$/))"
+								},
+								"pilot": {
+									".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 50 && newData.val().matches(/^[^<>]*$/))"
+								},
+								"status": {
+									".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 50 && newData.val().matches(/^[^<>]*$/))"
+								},
+								"comment": {
+									".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/))"
+								},
+								"orga": {
+									".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 50 && newData.val().matches(/^[^<>]*$/))"
+								},
+								"timestamp": {
+									".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+								},
+								"history": {
+									"$historyId": {
+										".validate": "newData.hasChildren(['timestamp', 'field'])",
+										"timestamp": {
+											".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+										},
+										"field": {
+											".validate": "newData.isString() && newData.val().length <= 50 && newData.val().matches(/^[^<>]*$/)"
+										},
+										"oldVal": {
+											".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 200 && newData.val().matches(/^[^<>]*$/))"
+										},
+										"newVal": {
+											".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 200 && newData.val().matches(/^[^<>]*$/))"
+										},
+										"changedBy": {
+											".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/))"
+										},
+										"$other": { ".validate": false }
+									}
+								},
+								"$other": { ".validate": false }
+							}
+						},
+						"$other": { ".validate": false }
+					}
+				}
+			},
+			"lists": {
+				"planets": {
+					"$index": {
+						".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+					}
+				},
+				"ships": {
+					"$index": {
+						".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+					}
+				},
+				"status": {
+					"$index": {
+						// Status kann im ListManager entweder ein reiner String oder ein Objekt mit Name und Hex-Color sein
+						".validate": "newData.isString() || (newData.hasChildren(['name', 'color']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('color').isString() && newData.child('color').val().matches(/^#[0-9a-fA-F]{6}$/))"
+					}
+				},
+				"$other": { ".validate": false }
+			},
+			"presence": {
+				".read": "auth != null",
+				"$uid": {
+					".write": "auth != null && auth.uid === $uid",
+					"displayName": {
+						".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+					},
+					"lastActive": {
+						".validate": "newData.isNumber()"
+					},
+					"$other": { ".validate": false }
+				}
+			}
+		},
+		"events_and_calendar": {
+			".read": "auth != null",
+
+			"config": {
+				// Nur Admins dürfen den API-Key oder die Konfiguration bearbeiten
+				".write": "auth != null && root.child('users').child(auth.uid).child('groups').child('Admin').val() === true"
+			},
+			"events": {
+				// Jeder eingeloggte Nutzer darf Events schreiben (für den Sync-Worker)
+				".write": "auth != null",
+				"$eventId": {
+					// Mindestens eine ID muss vorhanden sein
+					".validate": "newData.hasChildren(['id'])",
+					"id": {
+						".validate": "newData.isString() || newData.isNumber()"
+					},
+					"server_id": {
+						".validate": "!newData.exists() || newData.isString() || newData.isNumber()"
+					},
+					"titel": {
+						".validate": "!newData.exists() || newData.isString() || newData.isNumber()"
+					},
+					"beschreibung": {
+						".validate": "!newData.exists() || newData.isString()"
+					},
+					"beginn": {
+						".validate": "!newData.exists() || newData.isString() || newData.isNumber()"
+					},
+					"ende": {
+						".validate": "!newData.exists() || newData.isString() || newData.isNumber()"
+					},
+					"art_name": {
+						".validate": "!newData.exists() || newData.isString()"
+					},
+					"anmeldungen": {
+						".validate": "!newData.exists() || newData.isNumber()"
+					}
+					/* 
+					  WICHTIG: Absichtlich kein "$other": { ".validate": false } hier! 
+					  Die externe Bot-API sendet zusätzliche dynamische Felder mit, 
+					  die hier erlaubt sein müssen. Eine strikte Sperre würde andernfalls 
+					  alle Bot-Daten blockieren und zum PERMISSION_DENIED-Fehler führen.
+					*/
+				}
+			},
+			"fleet_setup_links": {
+				".write": "auth != null && (root.child('users').child(auth.uid).child('groups').child('Admin').val() === true || root.child('users').child(auth.uid).child('groups').child('Fleet').val() === true)",
+				"$eventId": {
+					".validate": "!newData.exists() || (!data.exists() && newData.hasChildren(['eventId', 'setupId']) && '' + newData.child('eventId').val() === $eventId)",
+					"eventId": {
+						".validate": "(newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)) || newData.isNumber()"
+					},
+					"setupId": {
+						".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+					},
+					"$other": { ".validate": false }
+				}
+			},
+			"metadata": {
+				".write": "auth != null",
+				"stand": {
+					".validate": "newData.isString() || newData.isNumber()"
+				},
+				"$other": { ".validate": false }
+			},
+			"sync_worker": {
+				".write": "auth != null",
+				"clientId": {
+					".validate": "newData.isString() && newData.val().length <= 100"
+				},
+				"lastActive": {
+					".validate": "newData.isNumber()"
+				},
+				"$other": { ".validate": false }
+			},
+			"presence": {
+				".read": "auth != null",
+				"$uid": {
+					".write": "auth != null && auth.uid === $uid",
+					"displayName": {
+						".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^<>]*$/)"
+					},
+					"lastActive": {
+						".validate": "newData.isNumber()"
+					},
+					"$other": { ".validate": false }
+				}
+			},
+			"$other": { ".validate": false }
+		}
+	}
+}
