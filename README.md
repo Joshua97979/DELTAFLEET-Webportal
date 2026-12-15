@@ -160,8 +160,6 @@ Die Plattform nutzt **Firebase Authentication** und die **Firebase Realtime Data
 
 ```text
 DELTAFLEET-Webportal/
-├── .firebase
-│   └── hosting.cHVibGlj.cache
 ├── README.md                        # Projektdokumentation
 ├── database.rules.json              # Firebase Realtime Database Security & Validation Rules
 ├── .gitignore
