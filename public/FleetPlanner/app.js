@@ -166,8 +166,6 @@ const app = {
 		this.elements.exportBtn = el("exportBtn");
 		this.elements.importBtn = el("importBtn");
 		this.elements.resetBtn = el("resetBtn");
-	
-		this.elements.closeFleetListModalBottomBtn = el("closeFleetListModalBottomBtn");
 	},
 
 	bindEvents: function() {
@@ -204,7 +202,6 @@ const app = {
 
 		if (e.fleetListBtn) e.fleetListBtn.onclick = () => e.fleetListModal.classList.remove("hidden");
 		if (e.closeFleetListModalBtn) e.closeFleetListModalBtn.onclick = () => e.fleetListModal.classList.add("hidden");
-		if (e.closeFleetListModalBottomBtn) e.closeFleetListModalBottomBtn.onclick = () => e.fleetListModal.classList.add("hidden");
 		if (e.fleetListModal) {
 			let fleetListDownTarget = null;
 			e.fleetListModal.addEventListener("mousedown", ev => {
@@ -1782,11 +1779,23 @@ firebase.auth().onAuthStateChanged(handleAuth);
 	});
 
 	confirmBtn.addEventListener("click", () => {
-		if (app.state.setupToDeleteId) {
-			app.db.ref(`/fleetplanner/setups/${app.state.setupToDeleteId}`).set(null)
-				.catch(err => app.handleDbError(err));
+		if (!app.state.setupToDeleteId) {
+			closeModal();
+			return;
 		}
+
+		app.db.ref(`/fleetplanner/setups/${app.state.setupToDeleteId}`).set(null)
+			.catch(err => app.handleDbError(err));
 		closeModal();
+	});
+
+	document.addEventListener("keydown", (e) => {
+		if (e.key !== "Enter") return;
+		if (modal.classList.contains("hidden")) return;
+
+		e.preventDefault();
+		e.stopPropagation();
+		confirmBtn.click();
 	});
 })();
 

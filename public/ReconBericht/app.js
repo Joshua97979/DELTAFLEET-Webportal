@@ -195,15 +195,12 @@ const app = {
 		document.getElementById('filterStatus').onchange = () => this.render();
 		document.getElementById('sortOrder').onchange = () => this.render();
 		document.getElementById('btnCloseListManager').onclick = () => this.closeListManager();
-		document.getElementById('btnCloseListManagerBottom').onclick = () => this.closeListManager();
 		document.getElementById('btnCloseHistory').onclick = () => this.closeHistory();
-		document.getElementById('btnCloseHistoryBottom').onclick = () => this.closeHistory();
 		document.getElementById('exportBtn').onclick = () => this.exportData();
 		document.getElementById('importBtn').onclick = () => document.getElementById('importFile').click();
 		document.getElementById('importFile').onchange = (e) => this.importData(e.target);
 		document.getElementById('btnFilterSort').onclick = () => document.getElementById('filterSortModal').style.display = 'flex';
 		document.getElementById('btnCloseFilterSort').onclick = () => document.getElementById('filterSortModal').style.display = 'none';
-		document.getElementById('btnCloseFilterSortBottom').onclick = () => document.getElementById('filterSortModal').style.display = 'none';
 	
 		// Background-Click-Handling für listManagerModal mit Mousedown-Prüfung
 		const listManagerModal = document.getElementById('listManagerModal');
