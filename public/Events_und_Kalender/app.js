@@ -277,9 +277,36 @@ function initSharedEventFromUrl() {
 	}, 5000);
 }
 
+function parseGermanDateToKey(rawValue) {
+	const trimmed = String(rawValue || "").trim();
+	const match = trimmed.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+	if (!match) return null;
+
+	const day = Number(match[1]);
+	const month = Number(match[2]);
+	const year = Number(match[3]);
+	const d = new Date(year, month - 1, day);
+
+	if (d.getFullYear() !== year || d.getMonth() !== month - 1 || d.getDate() !== day) return null;
+	return getLocalDateString(d);
+}
+
+function formatIsoDateToGerman(isoDateStr) {
+	const match = String(isoDateStr || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+	if (!match) return "";
+	return `${match[3]}.${match[2]}.${match[1]}`;
+}
+
 function getFilteredEvents() {
 	const searchInput = document.getElementById("searchInput");
-	const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+	const descInput = document.getElementById("descriptionFilterInput");
+	const dateFromInput = document.getElementById("dateFromInput");
+	const dateToInput = document.getElementById("dateToInput");
+
+	const titleQuery = searchInput ? searchInput.value.trim().toLowerCase() : "";
+	const descQuery = descInput ? descInput.value.trim().toLowerCase() : "";
+	const fromKey = dateFromInput ? parseGermanDateToKey(dateFromInput.value) : null;
+	const toKey = dateToInput ? parseGermanDateToKey(dateToInput.value) : null;
 	const artFilter = getLocalStorage("event_art_filter") || "both";
 
 	const filtered = {};
@@ -288,12 +315,24 @@ function getFilteredEvents() {
 		if (artFilter === "intern" && serverId !== "1286345924439834744") continue;
 		if (artFilter === "public" && serverId !== "1265012578422226954") continue;
 
-		if (query) {
+		if (titleQuery) {
 			const titel = (event.titel || "").toLowerCase();
-			const beschreibung = (event.beschreibung || "").toLowerCase();
-			const artName = (event.art_name || "").toLowerCase();
+			if (!titel.includes(titleQuery)) continue;
+		}
 
-			if (!titel.includes(query) && !beschreibung.includes(query) && !artName.includes(query)) continue;
+		if (descQuery) {
+			const beschreibung = (event.beschreibung || "").toLowerCase();
+			const link = (event.link || "").toLowerCase();
+			if (!beschreibung.includes(descQuery) && !link.includes(descQuery)) continue;
+		}
+
+		if (fromKey || toKey) {
+			if (!event.beginn) continue;
+			const startKey = String(event.beginn).split("T")[0];
+			const endKey = event.ende ? String(event.ende).split("T")[0] : startKey;
+
+			if (fromKey && endKey < fromKey) continue;
+			if (toKey && startKey > toKey) continue;
 		}
 
 		filtered[id] = event;
@@ -358,53 +397,179 @@ function initArtFilterToggle() {
 	const iconEl = document.getElementById("artFilterIcon");
 	if (!btn || !iconEl) return;
 
-	let currentFilter = getLocalStorage("event_art_filter") || "both";
-
-	function updateUI() {
-		if (currentFilter === "both") {
-			iconEl.innerHTML = `<span class="filter-circle" style="background-color: #50677C;" title="Intern"></span><span class="filter-circle" style="background-color: #BF984E;" title="Public"></span>`;
-			btn.title = "Art: Beide (Intern & Public)";
-		} else if (currentFilter === "intern") {
-			iconEl.innerHTML = `<span class="filter-circle" style="background-color: #50677C;" title="Intern"></span>`;
-			btn.title = "Art: Nur Intern";
-		} else if (currentFilter === "public") {
-			iconEl.innerHTML = `<span class="filter-circle" style="background-color: #BF984E;" title="Public"></span>`;
-			btn.title = "Art: Nur Public";
-		}
-	}
-
-	updateUI();
+	syncArtFilterButton();
 
 	if (!btn._listenerAttached) {
 		btn._listenerAttached = true;
 		btn.addEventListener("click", () => {
+			const currentFilter = getLocalStorage("event_art_filter") || "both";
+			let nextFilter = "both";
 			if (currentFilter === "both") {
-				currentFilter = "intern";
+				nextFilter = "intern";
 			} else if (currentFilter === "intern") {
-				currentFilter = "public";
-			} else {
-				currentFilter = "both";
+				nextFilter = "public";
 			}
-			setLocalStorage("event_art_filter", currentFilter);
-			updateUI();
-
-			const filtered = getFilteredEventsForList();
-			renderEventsList(filtered);
-			renderCalendar(getFilteredEvents());
+			setLocalStorage("event_art_filter", nextFilter);
+			syncArtFilterButton();
+			rerenderAllEvents();
 		});
 	}
 }
 
-function initSearch() {
-	const searchInput = document.getElementById("searchInput");
-	if (!searchInput) return;
-	if (searchInput._listenerAttached) return;
-	searchInput._listenerAttached = true;
+function rerenderAllEvents() {
+	const filteredList = getFilteredEventsForList();
+	renderEventsList(filteredList);
+	renderCalendar(getFilteredEvents());
+}
 
-	searchInput.addEventListener("input", () => {
-		const filtered = getFilteredEventsForList();
-		renderEventsList(filtered);
-		renderCalendar(getFilteredEvents());
+function syncArtFilterButton() {
+	const artBtn = document.getElementById("artFilterToggleBtn");
+	const artIconEl = document.getElementById("artFilterIcon");
+	if (!artBtn || !artIconEl) return;
+
+	const currentFilter = getLocalStorage("event_art_filter") || "both";
+	if (currentFilter === "both") {
+		artIconEl.innerHTML = `<span class="filter-circle" style="background-color: #50677C;" title="Intern"></span><span class="filter-circle" style="background-color: #BF984E;" title="Public"></span>`;
+		artBtn.title = "Art: Beide (Intern & Public)";
+	} else if (currentFilter === "intern") {
+		artIconEl.innerHTML = `<span class="filter-circle" style="background-color: #50677C;" title="Intern"></span>`;
+		artBtn.title = "Art: Nur Intern";
+	} else {
+		artIconEl.innerHTML = `<span class="filter-circle" style="background-color: #BF984E;" title="Public"></span>`;
+		artBtn.title = "Art: Nur Public";
+	}
+
+	syncResetFiltersButton();
+}
+
+function hasActiveEventFilters() {
+	const searchInput = document.getElementById("searchInput");
+	const descInput = document.getElementById("descriptionFilterInput");
+	const dateFromInput = document.getElementById("dateFromInput");
+	const dateToInput = document.getElementById("dateToInput");
+	const regSelect = document.getElementById("ownRegistrationFilter");
+
+	const hasTitle = Boolean(searchInput && searchInput.value.trim() !== "");
+	const hasDesc = Boolean(descInput && descInput.value.trim() !== "");
+	const hasDateFrom = Boolean(dateFromInput && dateFromInput.value.trim() !== "");
+	const hasDateTo = Boolean(dateToInput && dateToInput.value.trim() !== "");
+	const artFilter = getLocalStorage("event_art_filter") || "both";
+	const hasArt = artFilter !== "both";
+	const hasReg = Boolean(regSelect && regSelect.value !== "all");
+
+	return hasTitle || hasDesc || hasDateFrom || hasDateTo || hasArt || hasReg;
+}
+
+function syncResetFiltersButton() {
+	const resetBtn = document.getElementById("resetFiltersBtn");
+	const filterBtn = document.getElementById("filterBtn");
+	const isActive = hasActiveEventFilters();
+
+	if (resetBtn) {
+		resetBtn.classList.toggle("hidden", !isActive);
+	}
+	if (filterBtn) {
+		filterBtn.classList.toggle("has-active-filters", isActive);
+	}
+}
+
+function initEventFilters() {
+	const searchInput = document.getElementById("searchInput");
+	const descInput = document.getElementById("descriptionFilterInput");
+	const dateFromInput = document.getElementById("dateFromInput");
+	const dateToInput = document.getElementById("dateToInput");
+	const dateFromPicker = document.getElementById("dateFromPicker");
+	const dateToPicker = document.getElementById("dateToPicker");
+	const resetBtn = document.getElementById("resetFiltersBtn");
+
+	const bindTextFilter = (input, storageKey) => {
+		if (!input) return;
+		const saved = getLocalStorage(storageKey);
+		if (saved) input.value = saved;
+
+		if (input._filterBound) return;
+		input._filterBound = true;
+		input.addEventListener("input", () => {
+			setLocalStorage(storageKey, input.value);
+			syncResetFiltersButton();
+			rerenderAllEvents();
+		});
+	};
+
+	bindTextFilter(searchInput, "event_title_filter");
+	bindTextFilter(descInput, "event_desc_filter");
+	bindTextFilter(dateFromInput, "event_date_from_filter");
+	bindTextFilter(dateToInput, "event_date_to_filter");
+
+	const syncPickerFromText = (textInput, pickerInput) => {
+		if (!textInput || !pickerInput) return;
+		const key = parseGermanDateToKey(textInput.value);
+		pickerInput.value = key || "";
+	};
+
+	syncPickerFromText(dateFromInput, dateFromPicker);
+	syncPickerFromText(dateToInput, dateToPicker);
+
+	document.querySelectorAll(".date-picker-btn").forEach(btn => {
+		if (btn._pickerBound) return;
+		btn._pickerBound = true;
+
+		btn.addEventListener("click", () => {
+			const targetId = btn.dataset.target;
+			const pickerId = btn.dataset.picker;
+			const textInput = targetId ? document.getElementById(targetId) : null;
+			const pickerInput = pickerId ? document.getElementById(pickerId) : null;
+			if (!pickerInput) return;
+
+			syncPickerFromText(textInput, pickerInput);
+			if (typeof pickerInput.showPicker === "function") {
+				pickerInput.showPicker();
+				return;
+			}
+			pickerInput.focus();
+			pickerInput.click();
+		});
+	});
+
+	const bindPickerChange = (pickerInput, textInput, storageKey) => {
+		if (!pickerInput || !textInput || pickerInput._pickerBound) return;
+		pickerInput._pickerBound = true;
+
+		pickerInput.addEventListener("change", () => {
+			const formatted = formatIsoDateToGerman(pickerInput.value);
+			textInput.value = formatted;
+			setLocalStorage(storageKey, formatted);
+			syncResetFiltersButton();
+			rerenderAllEvents();
+		});
+	};
+
+	bindPickerChange(dateFromPicker, dateFromInput, "event_date_from_filter");
+	bindPickerChange(dateToPicker, dateToInput, "event_date_to_filter");
+
+	syncResetFiltersButton();
+
+	if (!resetBtn || resetBtn._resetBound) return;
+	resetBtn._resetBound = true;
+	resetBtn.addEventListener("click", () => {
+		if (searchInput) searchInput.value = "";
+		if (descInput) descInput.value = "";
+		if (dateFromInput) dateFromInput.value = "";
+		if (dateToInput) dateToInput.value = "";
+		if (dateFromPicker) dateFromPicker.value = "";
+		if (dateToPicker) dateToPicker.value = "";
+
+		const regSelect = document.getElementById("ownRegistrationFilter");
+		if (regSelect) regSelect.value = "all";
+
+		setLocalStorage("event_title_filter", "");
+		setLocalStorage("event_desc_filter", "");
+		setLocalStorage("event_date_from_filter", "");
+		setLocalStorage("event_date_to_filter", "");
+		setLocalStorage("event_art_filter", "both");
+		syncArtFilterButton();
+		syncResetFiltersButton();
+		rerenderAllEvents();
 	});
 }
 
@@ -1093,29 +1258,29 @@ function initPanelToggle() {
 	const btn = document.getElementById("panelToggleBtn");
 	const iconEl = document.getElementById("panelToggleIcon");
 	const leftPanel = document.getElementById("leftPanel");
-	const rightPanel = document.getElementById("rightPanel");
-	if (!btn || !iconEl || !leftPanel || !rightPanel) return;
+	const calendarPanel = document.getElementById("calendarPanel");
+	if (!btn || !iconEl || !leftPanel || !calendarPanel) return;
 
 	let currentState = getLocalStorage("panel_view_state") || "both";
 
 	function updateUI() {
 		if (currentState === "both") {
 			leftPanel.style.display = "";
-			rightPanel.style.display = "";
+			calendarPanel.style.display = "";
 			leftPanel.style.flex = "0.5";
 			leftPanel.style.maxWidth = "400px";
-			rightPanel.style.flex = "1";
+			calendarPanel.style.flex = "1";
 			iconEl.innerHTML = `<svg width="16" height="14" viewBox="0 0 16 14" fill="currentColor"><rect x="1" y="1" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="2.5" y="2.5" width="11" height="9" rx="1" fill="currentColor"/></svg>`;
 		} else if (currentState === "left") {
 			leftPanel.style.display = "";
-			rightPanel.style.display = "none";
+			calendarPanel.style.display = "none";
 			leftPanel.style.flex = "1";
 			leftPanel.style.maxWidth = "none";
 			iconEl.innerHTML = `<svg width="16" height="14" viewBox="0 0 16 14" fill="currentColor"><rect x="1" y="1" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 2.5H7.5V11.5H2.5C1.94772 11.5 1.5 11.0523 1.5 10.5V3.5C1.5 2.94772 1.94772 2.5 2.5 2.5Z" fill="currentColor"/></svg>`;
 		} else if (currentState === "right") {
 			leftPanel.style.display = "none";
-			rightPanel.style.display = "";
-			rightPanel.style.flex = "1";
+			calendarPanel.style.display = "";
+			calendarPanel.style.flex = "1";
 			iconEl.innerHTML = `<svg width="16" height="14" viewBox="0 0 16 14" fill="currentColor"><rect x="1" y="1" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 2.5H13.5C14.0523 2.5 14.5 2.94772 14.5 3.5V10.5C14.5 11.0523 14.0523 11.5 13.5 11.5H8.5V2.5Z" fill="currentColor"/></svg>`;
 		}
 	}
@@ -1530,9 +1695,9 @@ function openDayEventsPopup(dateKey, cellElement) {
 	const popup = document.getElementById("dayEventsPopup");
 	const titleEl = document.getElementById("dayPopupTitle");
 	const bodyEl = document.getElementById("dayPopupBody");
-	const rightPanel = document.getElementById("rightPanel");
+	const calendarPanel = document.getElementById("calendarPanel");
 
-	if (!popup || !titleEl || !bodyEl || !rightPanel) return;
+	if (!popup || !titleEl || !bodyEl || !calendarPanel) return;
 
 	// Toggle-Logik: Wenn dasselbe Datum bereits geöffnet ist, wieder schließen
 	if (popup.classList.contains("show") && popup.dataset.activeDateKey === dateKey) {
@@ -1591,7 +1756,7 @@ function openDayEventsPopup(dateKey, cellElement) {
 	popup.classList.add("show");
 
 	// Positionierung mit automatischem Sichtbarkeits-Check
-	const panelRect = rightPanel.getBoundingClientRect();
+	const panelRect = calendarPanel.getBoundingClientRect();
 	const cellRect = cellElement.getBoundingClientRect();
 	const popupRect = popup.getBoundingClientRect();
 
@@ -2811,8 +2976,9 @@ function handleAuth(user) {
 		initDayEventsPopup();
 		initPanelToggle();
 		initLeftPanelScroll();
-		initSearch();
+		initEventFilters();
 		initArtFilterToggle();
+		initFilterPanel();
 		initApiKeyModal();
 		initEventModal();
 		initSharedEventFromUrl();
@@ -2861,3 +3027,37 @@ firebase.auth().onAuthStateChanged(handleAuth);
 		closeModal();
 	});
 })();
+
+function initFilterPanel() {
+	const btn = document.getElementById("filterBtn");
+	const panel = document.getElementById("filterPanel");
+	const iconEl = document.getElementById("filterToggleIcon");
+	if (!btn || !panel) return;
+
+	let isOpen = getLocalStorage("filter_panel_open") === "true";
+
+	const closedIconSvg = `<svg width="16" height="14" viewBox="0 0 16 14" fill="none"><rect x="1" y="1" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><line x1="10.5" y1="2.5" x2="10.5" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="1.8 1.6" opacity="0.55"/></svg>`;
+	const openIconSvg = `<svg width="16" height="14" viewBox="0 0 16 14" fill="none"><rect x="1" y="1" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 2.5H13.2C13.3657 2.5 13.5 2.63431 13.5 2.8V11.2C13.5 11.3657 13.3657 11.5 13.2 11.5H10.5V2.5Z" fill="currentColor"/></svg>`;
+
+	function updateUI() {
+		panel.classList.toggle("hidden", !isOpen);
+		btn.classList.toggle("is-active", isOpen);
+		btn.setAttribute("aria-expanded", String(isOpen));
+		btn.title = isOpen ? "Filter-Panel ausblenden" : "Filter-Panel anzeigen";
+
+		if (!iconEl) return;
+		iconEl.innerHTML = isOpen ? openIconSvg : closedIconSvg;
+	}
+
+	updateUI();
+
+	if (btn._listenerAttached) return;
+	btn._listenerAttached = true;
+
+	btn.addEventListener("click", () => {
+		isOpen = !isOpen;
+		setLocalStorage("filter_panel_open", String(isOpen));
+		updateUI();
+		window.dispatchEvent(new Event("resize"));
+	});
+}

@@ -31,23 +31,19 @@
 					</div>
 
 					<button id="panelToggleBtn" class="panel-toggle-btn" title="Ansicht umschalten (Beide / Nur Links / Nur Rechts)">
-						<span class="panel-toggle-label">Seiten:</span>
 						<span class="panel-toggle-icon" id="panelToggleIcon"></span>
+						<span class="panel-toggle-label">Seiten</span>
+					</button>
+					
+					<button id="filterBtn" class="panel-toggle-btn" title="Filter-Panel ein-/ausblenden">
+						<span class="panel-toggle-icon" id="filterToggleIcon"></span>
+						<span class="panel-toggle-label">Filter</span>
 					</button>
 
 					<button id="apiKeyBtn" class="panel-toggle-btn hidden" title="API-Key verwalten">
 						<span class="material-icons-outlined" style="font-size: 18px; vertical-align: middle;">vpn_key</span>
 						<span class="panel-toggle-label" style="margin-left: 4px;">API-Key</span>
 					</button>
-				</div>
-
-				<!-- Mittlerer Container für die Suchleiste -->
-				<div class="header-search-container">
-					<button id="artFilterToggleBtn" class="art-filter-toggle-btn" title="Art-Filter umschalten">
-						<span>Art:</span>
-						<span id="artFilterIcon" class="art-filter-icon"></span>
-					</button>
-					<input type="text" id="searchInput" placeholder="Suchen…" autocomplete="off" />
 				</div>
 
 				<!-- Rechte Buttons bleiben unverändert rechts -->
@@ -82,9 +78,9 @@
 				<div class="panel-content" id="eventsListContainer"></div>
 			</div>
 
-			<!-- Rechter Bereich (Kalender) -->
-			<div class="panel right-panel" id="rightPanel">
-				<div class="panel-header-sticky" id="rightPanelHeader" style="position: relative;">
+			<!-- Bereich (Kalender) -->
+			<div class="panel calendar-panel" id="calendarPanel">
+				<div class="panel-header-sticky" id="calendarPanelHeader" style="position: relative;">
 					<h2>Kalender</h2>
 					<div style="position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px;">
 						<button id="prevMonthBtn" title="Vorheriger Monat" class="calendar-nav-btn">
@@ -123,6 +119,79 @@
 					</div>
 					<div class="day-events-popup-body" id="dayPopupBody">
 						<!-- Event-Karten -->
+					</div>
+				</div>
+			</div>
+			
+			<!-- Filter-Panel (rechts) -->
+			<div class="panel filter-panel hidden" id="filterPanel">
+				<div class="panel-header" id="filterPanelHeader">
+					<h2>Filter</h2>
+					<button id="resetFiltersBtn" class="sort-toggle-btn reset-filters-btn" type="button" title="Alle Filter zurücksetzen" aria-label="Alle Filter zurücksetzen">
+						<span class="material-icons-outlined" style="font-size: 18px;">restart_alt</span>
+					</button>
+				</div>
+				<div class="panel-content" id="filterPanelContent">
+					<div class="filter-fields-stack">
+						<div class="filter-group">
+							<label for="searchInput">Titel</label>
+							<input type="text" id="searchInput" placeholder="Event-Titel suchen…" autocomplete="off" />
+						</div>
+
+						<div class="filter-group">
+							<label for="descriptionFilterInput">Inhalt / Beschreibung</label>
+							<input type="text" id="descriptionFilterInput" placeholder="Inhalt, Discord, Treffpunkt…" autocomplete="off" />
+						</div>
+
+						<div class="filter-row-2col">
+							<div class="filter-group">
+								<label>Art</label>
+								<button type="button" id="artFilterToggleBtn" class="art-filter-toggle-btn filter-art-toggle" title="Art-Filter umschalten">
+									<span>Art:</span>
+									<span id="artFilterIcon" class="art-filter-icon"></span>
+								</button>
+							</div>
+
+							<div class="filter-group">
+								<label for="ownRegistrationFilter">Eigene Anmeldung</label>
+								<select id="ownRegistrationFilter" class="filter-select" disabled title="Noch nicht verfügbar">
+									<option value="all" selected>Egal</option>
+									<option value="registered">Angemeldet</option>
+									<option value="unregistered">Nicht Angemeldet</option>
+								</select>
+							</div>
+						</div>
+
+						<div class="filter-row-2col">
+							<div class="filter-group">
+								<label for="dateFromInput">Von</label>
+								<div class="date-input-group">
+									<input type="text" id="dateFromInput" placeholder="tt.mm.jjjj" autocomplete="off" inputmode="numeric" />
+									<button type="button" class="date-picker-btn" data-target="dateFromInput" data-picker="dateFromPicker" title="Datum auswählen" aria-label="Datum Von auswählen">
+										<span class="material-icons-outlined">calendar_today</span>
+									</button>
+									<input type="date" id="dateFromPicker" class="sr-date-picker" tabindex="-1" aria-hidden="true" />
+								</div>
+							</div>
+
+							<div class="filter-group">
+								<label for="dateToInput">Bis</label>
+								<div class="date-input-group">
+									<input type="text" id="dateToInput" placeholder="tt.mm.jjjj" autocomplete="off" inputmode="numeric" />
+									<button type="button" class="date-picker-btn" data-target="dateToInput" data-picker="dateToPicker" title="Datum auswählen" aria-label="Datum Bis auswählen">
+										<span class="material-icons-outlined">calendar_today</span>
+									</button>
+									<input type="date" id="dateToPicker" class="sr-date-picker" tabindex="-1" aria-hidden="true" />
+								</div>
+							</div>
+						</div>
+
+						<div class="filter-group filter-group-grow">
+							<label>Person(en) angemeldet</label>
+							<div class="filter-placeholder-box" aria-disabled="true">
+								Noch nicht verfügbar
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>

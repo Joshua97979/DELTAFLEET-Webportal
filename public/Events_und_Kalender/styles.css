@@ -183,7 +183,7 @@ header {
   z-index: 2;
 }
 
-.right-panel {
+.calendar-panel {
 	flex: 1;
 	display: flex;
 	flex-direction: column;
@@ -299,14 +299,14 @@ header {
 	word-break: break-word;
 }
 
-.right-panel .panel-content {
-  padding: 15px;
-  overflow: hidden;
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  padding-top: 0px;
+.calendar-panel .panel-content {
+	padding: 15px;
+	overflow: hidden;
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	padding-top: 0px;
 }
 
 input, button {
@@ -1591,4 +1591,223 @@ button:hover {
 	font-size: 0.85em;
 	font-weight: 600;
 	white-space: nowrap;
+}
+
+.panel-toggle-btn + .panel-toggle-btn {
+	margin-left: 2px;
+}
+
+.filter-panel {
+	flex: 0 0 300px;
+	max-width: 340px;
+	display: flex;
+	flex-direction: column;
+	padding: 0 !important;
+	overflow: hidden !important;
+}
+
+#filterBtn .panel-toggle-icon {
+	position: relative;
+}
+
+#filterBtn.has-active-filters .panel-toggle-icon::after {
+	content: "";
+	position: absolute;
+	top: -2px;
+	right: -3px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #e02e2a;
+}
+
+.filter-panel .panel-content {
+	padding: 4px 15px 15px 15px;
+	overflow-y: auto;
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.filter-fields-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	flex: 1;
+	min-height: 0;
+}
+
+.filter-row-2col {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+}
+
+.filter-group {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.filter-group label {
+	font-size: 0.85em;
+	color: #b5b5b5;
+	font-weight: 500;
+}
+
+.filter-group input[type="text"],
+.filter-select {
+	width: 100%;
+	box-sizing: border-box;
+	background: #242424;
+	border: 1px solid #3f3f3f;
+	color: #eee;
+	padding: 8px 10px;
+	border-radius: 5px;
+	font-size: 0.9em;
+}
+
+.filter-group input[type="text"]:focus,
+.filter-select:focus {
+	outline: none;
+	border-color: #BF984E;
+	background: #1a1a1a;
+}
+
+.filter-art-toggle {
+	width: 100%;
+	justify-content: space-between;
+	background: #242424;
+	border: 1px solid #3f3f3f;
+	padding: 8px 10px;
+	border-radius: 5px;
+}
+
+.filter-art-toggle:hover {
+	background: #2e2e2e;
+	border-color: #555;
+}
+
+.filter-select:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.date-input-group {
+	position: relative;
+	display: flex;
+	align-items: stretch;
+	background: #242424;
+	border: 1px solid #3f3f3f;
+	border-radius: 5px;
+	overflow: hidden;
+}
+
+.date-input-group:focus-within {
+	border-color: #BF984E;
+}
+
+.date-input-group input[type="text"] {
+	border: none;
+	border-radius: 0;
+	background: transparent;
+	padding: 8px 8px;
+	flex: 1;
+	min-width: 0;
+}
+
+.date-picker-btn {
+	border: none;
+	border-left: 1px solid #3f3f3f;
+	border-radius: 0;
+	background: #2a2a2a;
+	padding: 0 8px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #b5b5b5;
+}
+
+.date-picker-btn .material-icons-outlined {
+	font-size: 18px;
+}
+
+.sr-date-picker {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: 100%;
+	height: 1px;
+	opacity: 0;
+	pointer-events: none;
+	border: none;
+	padding: 0;
+	margin: 0;
+}
+
+.filter-group-grow {
+	flex: 1;
+	min-height: 120px;
+}
+
+.filter-placeholder-box {
+	flex: 1;
+	min-height: 120px;
+	background: #181818;
+	border: 1px solid #333;
+	border-radius: 6px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #777;
+	font-size: 0.88em;
+	text-align: center;
+	padding: 12px;
+	user-select: none;
+}
+
+#filterPanelHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 15px 15px 12px 15px;
+	min-height: 56px;
+	box-sizing: border-box;
+	border-bottom: 1px solid transparent;
+	flex-shrink: 0;
+	background: #1c1c1c;
+}
+#filterPanelHeader h2 {
+	margin: 0;
+}
+
+.reset-filters-btn {
+	background: transparent;
+	border: none;
+	box-shadow: none;
+	padding: 0;
+	width: 28px;
+	height: 28px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.85em;
+	line-height: 1;
+	color: #a9a9a9;
+	cursor: pointer;
+	border-radius: 4px;
+}
+
+.reset-filters-btn .material-icons-outlined {
+	font-size: 18px;
+	line-height: 1;
+	display: block;
+}
+
+.reset-filters-btn:hover {
+	color: #e6e6e6;
+	background: rgba(255, 255, 255, 0.06);
 }
