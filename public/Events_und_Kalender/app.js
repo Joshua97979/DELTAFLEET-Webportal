@@ -1153,6 +1153,8 @@ function updateCalendarHeaderUI() {
 }
 
 function navigateCalendar(newDate, direction) {
+	closeDayEventsPopup();
+	
 	const container = document.getElementById("calendarContainer");
 	if (!container) return;
 
