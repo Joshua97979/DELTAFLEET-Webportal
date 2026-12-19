@@ -217,7 +217,11 @@ const displayNameModal = {
 				displayName: trimmedName
 			}).then(() => {
 				modal.classList.add("hidden");
-				executeRedirect();
+				if (redirectUrl) {
+					executeRedirect();
+					return;
+				}
+				setMainContentState(false, true);
 			}).catch(err => {
 				console.error("Update fehlgeschlagen:", err);
 				if (err.code === "PERMISSION_DENIED" || err.message?.includes("PERMISSION_DENIED")) {
@@ -235,36 +239,18 @@ const displayNameModal = {
 	}
 };
 
-function showSpinner(show) {
-    const spinnerContainer = document.getElementById("loadingSpinnerContainer");
-    const welcomeContent = document.getElementById("welcomeContent");
-    
-    if (!spinnerContainer || !welcomeContent) return;
-    
-    if (show) {
-        spinnerContainer.classList.remove("hidden");
-        welcomeContent.classList.add("hidden");
-        return;
-    }
-    
-    spinnerContainer.classList.add("hidden");
-    welcomeContent.classList.remove("hidden");
+function setMainContentState(spinnerVisible, welcomeVisible) {
+	const spinnerContainer = document.getElementById("loadingSpinnerContainer");
+	const welcomeContent = document.getElementById("welcomeContent");
+
+	if (!spinnerContainer || !welcomeContent) return;
+
+	spinnerContainer.classList.toggle("hidden", !spinnerVisible);
+	welcomeContent.classList.toggle("hidden", !welcomeVisible);
 }
 
 function showSpinner(show) {
-    const spinnerContainer = document.getElementById("loadingSpinnerContainer");
-    const welcomeContent = document.getElementById("welcomeContent");
-    
-    if (!spinnerContainer || !welcomeContent) return;
-    
-    if (show) {
-        spinnerContainer.classList.remove("hidden");
-        welcomeContent.classList.add("hidden");
-        return;
-    }
-    
-    spinnerContainer.classList.add("hidden");
-    welcomeContent.classList.remove("hidden");
+	setMainContentState(show, !show);
 }
 
 function handleAuth(user) {
@@ -306,6 +292,7 @@ function handleAuth(user) {
 		
 		userRef.update(updateData).then(() => {
 			if (!userData.displayName || userData.displayName.trim() === "") {
+				setMainContentState(false, false);
 				displayNameModal.init(user.uid);
 				return; 
 			}
