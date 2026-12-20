@@ -1331,15 +1331,6 @@ button:hover {
 	min-height: 0;
 }
 
-.fleet-overview-footer {
-	padding: 15px 20px;
-	border-top: 1px solid #444;
-	display: flex;
-	justify-content: flex-end;
-	align-items: center;
-	flex-shrink: 0;
-}
-
 .fleet-setup-entry {
 	display: flex;
 	justify-content: space-between;

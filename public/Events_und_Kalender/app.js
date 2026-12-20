@@ -2434,7 +2434,6 @@ const fleetSetupOverviewModule = {
 		this.elements.overviewBtn = el("fleetSetupOverviewBtn");
 		this.elements.modal = el("fleetSetupOverviewModal");
 		this.elements.closeBtn = el("btnCloseFleetOverviewModal");
-		this.elements.closeBottomBtn = el("btnCloseFleetOverviewModalBottom");
 		this.elements.listContainer = el("fleetSetupOverviewList");
 		this.elements.filterWrapper = el("fleetLinkFilterDropdownWrapper");
 		this.elements.filterBtn = el("fleetLinkFilterBtn");
@@ -2655,7 +2654,6 @@ const fleetSetupOverviewModule = {
 			overviewBtn,
 			modal,
 			closeBtn,
-			closeBottomBtn,
 			listContainer,
 			filterBtn,
 			filterMenu,
@@ -2673,11 +2671,6 @@ const fleetSetupOverviewModule = {
 		if (closeBtn && !closeBtn._overviewBound) {
 			closeBtn._overviewBound = true;
 			closeBtn.addEventListener("click", () => this.closeModal());
-		}
-
-		if (closeBottomBtn && !closeBottomBtn._overviewBound) {
-			closeBottomBtn._overviewBound = true;
-			closeBottomBtn.addEventListener("click", () => this.closeModal());
 		}
 
 		if (filterBtn && filterMenu && !filterBtn._filterBound) {
