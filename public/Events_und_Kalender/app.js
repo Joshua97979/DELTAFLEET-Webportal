@@ -395,7 +395,8 @@ function initHidePastToggle() {
 function initArtFilterToggle() {
 	const btn = document.getElementById("artFilterToggleBtn");
 	const iconEl = document.getElementById("artFilterIcon");
-	if (!btn || !iconEl) return;
+	const textEl = document.getElementById("artFilterText");
+	if (!btn || !iconEl || !textEl) return;
 
 	syncArtFilterButton();
 
@@ -425,16 +426,20 @@ function rerenderAllEvents() {
 function syncArtFilterButton() {
 	const artBtn = document.getElementById("artFilterToggleBtn");
 	const artIconEl = document.getElementById("artFilterIcon");
-	if (!artBtn || !artIconEl) return;
+	const artTextEl = document.getElementById("artFilterText");
+	if (!artBtn || !artIconEl || !artTextEl) return;
 
 	const currentFilter = getLocalStorage("event_art_filter") || "both";
 	if (currentFilter === "both") {
+		artTextEl.textContent = "Beide";
 		artIconEl.innerHTML = `<span class="filter-circle" style="background-color: #50677C;" title="Intern"></span><span class="filter-circle" style="background-color: #BF984E;" title="Public"></span>`;
 		artBtn.title = "Art: Beide (Intern & Public)";
 	} else if (currentFilter === "intern") {
+		artTextEl.textContent = "Intern";
 		artIconEl.innerHTML = `<span class="filter-circle" style="background-color: #50677C;" title="Intern"></span>`;
 		artBtn.title = "Art: Nur Intern";
 	} else {
+		artTextEl.textContent = "Public";
 		artIconEl.innerHTML = `<span class="filter-circle" style="background-color: #BF984E;" title="Public"></span>`;
 		artBtn.title = "Art: Nur Public";
 	}

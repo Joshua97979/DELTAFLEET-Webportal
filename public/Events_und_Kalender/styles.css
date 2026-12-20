@@ -886,6 +886,13 @@ button:hover {
   vertical-align: middle;
 }
 
+.art-filter-text {
+	color: #eee;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
 .filter-circle {
   width: 10px;
   height: 10px;
