@@ -17,8 +17,7 @@
 	<body>
 		<header>
 			<div class="header-wrapper">
-				<!-- Linker Container für Titel-Button und Seiten-Toggle -->
-				<div style="display: flex; align-items: center;">
+				<div class="header-left-controls">
 					<div class="header-left-btn" id="headerLeftBtn">
 						<div class="title-block">
 							<h1>Events & Kalender</h1>
@@ -34,7 +33,7 @@
 						<span class="panel-toggle-icon" id="panelToggleIcon"></span>
 						<span class="panel-toggle-label">Seiten</span>
 					</button>
-					
+
 					<button id="filterBtn" class="panel-toggle-btn" title="Filter-Panel ein-/ausblenden">
 						<span class="panel-toggle-icon" id="filterToggleIcon"></span>
 						<span class="panel-toggle-label">Filter</span>
@@ -46,7 +45,41 @@
 					</button>
 				</div>
 
-				<!-- Rechte Buttons bleiben unverändert rechts -->
+				<!-- Event-Status-Bar (Position setzt layoutHeaderStatusBar() in app.js) -->
+				<div id="headerEventStatusBar" class="header-event-status no-space hidden" aria-live="polite">
+					<div class="header-status-left">
+						<span id="headerLiveBadge" class="header-live-badge hidden">
+							<span class="header-live-dot"></span>LIVE
+						</span>
+						<span class="header-start-time">
+							<span class="material-icons-outlined" style="font-size: 15px;">schedule</span>
+							<span id="headerStartTimeValue"></span>
+						</span>
+					</div>
+
+					<button type="button" id="headerEventLinkBtn" class="header-event-link" title="Event-Details öffnen">
+						<span id="headerEventTitle" class="header-event-title"></span>
+						<span class="material-icons-outlined header-event-arrow">north_east</span>
+					</button>
+
+					<div class="header-status-right">
+						<div id="headerCountdownGroup" class="header-countdown-group hidden">
+							<span class="header-countdown-label">Start in</span>
+							<span id="headerCountdownValue" class="header-countdown-value">00:00:00</span>
+						</div>
+
+						<div id="headerLiveProgressGroup" class="header-live-progress-group hidden">
+							<span class="header-live-remaining">
+								<span>Ende in</span>
+								<span id="headerLiveRemainingValue" class="header-countdown-value">00:00:00</span>
+							</span>
+							<div class="header-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+								<div id="headerLiveProgressFill" class="header-progress-fill"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+
 				<div class="top-buttons">
 					<button id="logoutBtn" title="Abmelden">
 						<span class="material-icons-outlined">power_settings_new</span>
@@ -292,7 +325,7 @@
 							</span>
 							Event Thread
 						</button>
-						<button id="attendeeSetupBtn">Teilnehmeraufstellung Erstellen</button>
+						<button type="button" id="attendeeSetupBtn" disabled title="Noch nicht verfügbar">Teilnehmeraufstellung Erstellen</button>
 						<div class="split-btn-group">
 							<button type="button" id="fleetSetupBtn" class="split-btn-main">Flottenaufstellung Erstellen</button>
 							<button type="button" id="fleetSetupOverviewBtn" class="split-btn-side" title="Übersicht der Fleet Setups" aria-label="Übersicht der Fleet Setups">≡</button>

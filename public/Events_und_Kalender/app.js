@@ -591,6 +591,7 @@ function initEventsList() {
 		const filtered = getFilteredEventsForList();
 		renderEventsList(filtered);
 		renderCalendar(getFilteredEvents());
+		updateHeaderEventStatusBar();
 		hasReceivedInitialEvents = true;
 		tryOpenPendingSharedEvent();
 	});
@@ -2981,6 +2982,7 @@ function handleAuth(user) {
 		initFilterPanel();
 		initApiKeyModal();
 		initEventModal();
+		initHeaderEventStatusBar();
 		initSharedEventFromUrl();
 		fleetSetupOverviewModule.init();
 		console.log("auth initialized");
@@ -3061,3 +3063,222 @@ function initFilterPanel() {
 		window.dispatchEvent(new Event("resize"));
 	});
 }
+
+const PRE_EVENT_WINDOW_MS = 10 * 60 * 60 * 1000;
+const FALLBACK_EVENT_DURATION_MS = 60 * 60 * 1000;
+let headerEventStatusTimer = null;
+let activeHeaderEventId = null;
+
+function formatDurationHms(ms) {
+	const safeMs = Math.max(0, Math.floor(ms));
+	const totalSeconds = Math.floor(safeMs / 1000);
+	const hours = Math.floor(totalSeconds / 3600);
+	const minutes = Math.floor((totalSeconds % 3600) / 60);
+	const seconds = totalSeconds % 60;
+
+	return [hours, minutes, seconds]
+		.map(part => String(part).padStart(2, "0"))
+		.join(":");
+}
+
+function getEventTimeBounds(eventObj) {
+	if (!eventObj || !eventObj.beginn) return null;
+
+	const startMs = new Date(eventObj.beginn).getTime();
+	if (isNaN(startMs)) return null;
+
+	const rawEndMs = eventObj.ende ? new Date(eventObj.ende).getTime() : NaN;
+	const hasValidEnd = !isNaN(rawEndMs) && rawEndMs > startMs;
+	const endMs = hasValidEnd ? rawEndMs : startMs + FALLBACK_EVENT_DURATION_MS;
+
+	return { startMs, endMs, hasValidEnd };
+}
+
+function compareEventsByPriority(a, b) {
+	const countA = Number(a.event.anmeldungen ?? 0);
+	const countB = Number(b.event.anmeldungen ?? 0);
+	if (countB !== countA) return countB - countA;
+
+	const titleA = String(a.event.titel || "").toLowerCase();
+	const titleB = String(b.event.titel || "").toLowerCase();
+	if (titleA !== titleB) return titleA.localeCompare(titleB, "de");
+
+	return String(a.event.id || "").localeCompare(String(b.event.id || ""));
+}
+
+function selectHeaderFeaturedEvent(eventsCache, nowMs = Date.now()) {
+	const liveCandidates = [];
+	const upcomingCandidates = [];
+
+	for (const event of Object.values(eventsCache || {})) {
+		const bounds = getEventTimeBounds(event);
+		if (!bounds) continue;
+
+		const { startMs, endMs, hasValidEnd } = bounds;
+		if (nowMs >= endMs) continue;
+
+		if (nowMs >= startMs) {
+			liveCandidates.push({ mode: "live", event, startMs, endMs, hasValidEnd });
+			continue;
+		}
+
+		if (startMs - nowMs <= PRE_EVENT_WINDOW_MS) {
+			upcomingCandidates.push({ mode: "upcoming", event, startMs, endMs, hasValidEnd });
+		}
+	}
+
+	if (liveCandidates.length > 0) {
+		liveCandidates.sort(compareEventsByPriority);
+		return liveCandidates[0];
+	}
+
+	if (upcomingCandidates.length === 0) return null;
+
+	upcomingCandidates.sort((a, b) => {
+		if (a.startMs !== b.startMs) return a.startMs - b.startMs;
+		return compareEventsByPriority(a, b);
+	});
+
+	return upcomingCandidates[0];
+}
+
+function updateHeaderEventStatusBar() {
+	const barEl = document.getElementById("headerEventStatusBar");
+	const liveBadgeEl = document.getElementById("headerLiveBadge");
+	const linkBtnEl = document.getElementById("headerEventLinkBtn");
+	const titleEl = document.getElementById("headerEventTitle");
+	const countdownGroupEl = document.getElementById("headerCountdownGroup");
+	const countdownValEl = document.getElementById("headerCountdownValue");
+	const startTimeValEl = document.getElementById("headerStartTimeValue");
+	const liveGroupEl = document.getElementById("headerLiveProgressGroup");
+	const remainingValEl = document.getElementById("headerLiveRemainingValue");
+	const progressTrackEl = barEl ? barEl.querySelector(".header-progress-track") : null;
+	const progressFillEl = document.getElementById("headerLiveProgressFill");
+
+	if (!barEl || !linkBtnEl || !titleEl) return;
+
+	const nowMs = Date.now();
+	/*const testDays = -108; //DEBUG
+	const testHours = 2; //DEBUG
+	const testMinutes = 91 //DEBUG
+	const dayMs = 24 * 60 * 60 * 1000; //DEBUG
+	const nowMs = Date.now() + testDays * dayMs + (testHours * 60 + testMinutes) * 60 * 1000; //DEBUG
+	console.log(`[DEBUG Time] ${new Date(nowMs).toLocaleString("de-DE")}`); //DEBUG*/
+	
+	const selection = selectHeaderFeaturedEvent(currentEventsCache, nowMs);
+
+	if (!selection) {
+		activeHeaderEventId = null;
+		barEl.classList.add("hidden");
+		return;
+	}
+
+	const { mode, event, startMs, endMs, hasValidEnd } = selection;
+	activeHeaderEventId = event.id;
+
+	barEl.classList.remove("hidden");
+	titleEl.textContent = event.titel || "Unbenanntes Event";
+
+	if (mode === "upcoming") {
+		if (liveBadgeEl) liveBadgeEl.classList.add("hidden");
+		if (liveGroupEl) liveGroupEl.classList.add("hidden");
+		if (countdownGroupEl) countdownGroupEl.classList.remove("hidden");
+
+		if (countdownValEl) {
+			countdownValEl.textContent = formatDurationHms(startMs - nowMs);
+		}
+		if (startTimeValEl) {
+			startTimeValEl.textContent = formatTime(event.beginn);
+		}
+		return;
+	}
+
+	if (countdownGroupEl) countdownGroupEl.classList.add("hidden");
+	if (liveBadgeEl) liveBadgeEl.classList.remove("hidden");
+	if (liveGroupEl) liveGroupEl.classList.remove("hidden");
+
+	if (remainingValEl) {
+		remainingValEl.textContent = formatDurationHms(endMs - nowMs);
+	}
+
+	const totalDuration = Math.max(1, endMs - startMs);
+	const rawProgress = ((nowMs - startMs) / totalDuration) * 100;
+	const progressPct = hasValidEnd ? Math.min(100, Math.max(0, rawProgress)) : 100;
+
+	if (progressFillEl) {
+		progressFillEl.style.width = `${progressPct.toFixed(2)}%`;
+	}
+	if (progressTrackEl) {
+		progressTrackEl.setAttribute("aria-valuenow", String(Math.round(progressPct)));
+	}
+}
+
+function initHeaderEventStatusBar() {
+	const linkBtnEl = document.getElementById("headerEventLinkBtn");
+	if (linkBtnEl && !linkBtnEl._listenerAttached) {
+		linkBtnEl._listenerAttached = true;
+		linkBtnEl.addEventListener("click", () => {
+			if (!activeHeaderEventId) return;
+			const targetEvent = currentEventsCache[activeHeaderEventId];
+			if (!targetEvent) return;
+			closeDayEventsPopup();
+			focusCalendarOnEvent(targetEvent);
+			openEventModal(targetEvent);
+		});
+	}
+
+	updateHeaderEventStatusBar();
+
+	if (headerEventStatusTimer) return;
+	headerEventStatusTimer = setInterval(updateHeaderEventStatusBar, 1000);
+}
+
+/* ===================================================================
+   Header: Position der Event-Status-Bar
+   1. Event-Name in der Mitte des Browserfensters
+   2. Bei Kollision links: rechts neben .header-left-controls stehen bleiben
+   3. Reicht der Platz bis .top-buttons nicht: ausblenden
+   =================================================================== */
+(function initHeaderStatusBarLayout() {
+	const GAP = 16; // Mindestabstand zu den Nachbarbereichen
+	const wrapper = document.querySelector(".header-wrapper");
+	const left = document.querySelector(".header-left-controls");
+	const right = document.querySelector(".top-buttons");
+	const bar = document.getElementById("headerEventStatusBar");
+	const link = document.getElementById("headerEventLinkBtn");
+	const progress = document.getElementById("headerLiveProgressGroup");
+	let frame = 0;
+
+	function layoutHeaderStatusBar() {
+		frame = 0;
+		if (bar.classList.contains("hidden")) return;
+
+		const minLeft = left.getBoundingClientRect().right + GAP;
+		const maxRight = right.getBoundingClientRect().left - GAP;
+
+		// Fortschrittsbalken: 22 % der Fensterbreite (max. 400px), schrumpft bis zur Breite von "Ende in 00:00:00"
+		if (!progress.classList.contains("hidden")) {
+			const rest = bar.offsetWidth - progress.offsetWidth;
+			const wanted = Math.min(400, window.innerWidth * 0.22);
+			const minWidth = Math.ceil(progress.querySelector(".header-live-remaining").getBoundingClientRect().width);
+			const width = Math.max(minWidth, Math.floor(Math.min(wanted, maxRight - minLeft - rest)));
+			progress.style.width = width + "px";
+		}
+
+		const centerX = document.documentElement.clientWidth / 2;
+		const linkCenter = link.offsetLeft + link.offsetWidth / 2;
+		const x = Math.max(centerX - linkCenter, minLeft);
+
+		const origin = wrapper.getBoundingClientRect().left + wrapper.clientLeft;
+		bar.style.left = (x - origin) + "px";
+		bar.classList.toggle("no-space", x + bar.offsetWidth > maxRight);
+	}
+
+	function scheduleLayout() {
+		if (!frame) frame = requestAnimationFrame(layoutHeaderStatusBar);
+	}
+
+	// Reagiert auf Fenstergröße, Rollenwechsel (API-Key), Event-Wechsel, LIVE, Fonts usw.
+	const observer = new ResizeObserver(scheduleLayout);
+	[wrapper, left, right, bar, link].forEach(el => observer.observe(el));
+})();
