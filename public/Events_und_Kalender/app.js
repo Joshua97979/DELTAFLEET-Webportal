@@ -179,12 +179,22 @@ function escapeHtml(s) {
 /* 
   Cookie Helper Funktionen für persistente Einstellungen 
 */
+const memoryStorageFallback = new Map();
+
 function setLocalStorage(name, value) {
-	localStorage.setItem(name, value);
+	try {
+		localStorage.setItem(name, value);
+	} catch (_) {
+		memoryStorageFallback.set(name, String(value));
+	}
 }
 
 function getLocalStorage(name) {
-	return localStorage.getItem(name);
+	try {
+		return localStorage.getItem(name);
+	} catch (_) {
+		return memoryStorageFallback.has(name) ? memoryStorageFallback.get(name) : null;
+	}
 }
 
 /* 
