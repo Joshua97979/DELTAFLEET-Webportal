@@ -12,6 +12,9 @@ body {
   height: 100vh;
   overflow: hidden;
   flex-direction: column;
+  min-width: 620px;   /* die Mindestbreite */
+  overflow-x: auto;   /* horizontal scrollen erlauben */
+  overflow-y: hidden; /* vertikal wie bisher */
 }
 
 h1 {
@@ -1852,6 +1855,7 @@ button:hover {
 /* Zu wenig Platz: unsichtbar, aber weiterhin messbar (deshalb kein display: none) */
 .header-event-status.no-space {
 	visibility: hidden;
+	left: 0 !important; /* sonst erzeugt die unsichtbare Leiste einen Scrollbalken */
 }
 
 /* display bleibt erhalten, damit das Badge seinen Platz behält */
@@ -2035,4 +2039,8 @@ button:hover {
 	cursor: not-allowed;
 	background: #2a2a2a;
 	color: #9a9a9a;
+}
+/* Wenig Platz: Panel-Buttons nur als Icon (Klasse setzt layoutHeaderStatusBar) */
+.header-left-controls.compact .panel-toggle-label {
+	display: none;
 }

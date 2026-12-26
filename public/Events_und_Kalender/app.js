@@ -3168,9 +3168,9 @@ function updateHeaderEventStatusBar() {
 	if (!barEl || !linkBtnEl || !titleEl) return;
 
 	const nowMs = Date.now();
-	/*const testDays = -108; //DEBUG
-	const testHours = 2; //DEBUG
-	const testMinutes = 91 //DEBUG
+	/*const testDays = 0; //DEBUG
+	const testHours = -1; //DEBUG
+	const testMinutes = 0; //DEBUG
 	const dayMs = 24 * 60 * 60 * 1000; //DEBUG
 	const nowMs = Date.now() + testDays * dayMs + (testHours * 60 + testMinutes) * 60 * 1000; //DEBUG
 	console.log(`[DEBUG Time] ${new Date(nowMs).toLocaleString("de-DE")}`); //DEBUG*/
@@ -3259,10 +3259,8 @@ function initHeaderEventStatusBar() {
 	const progress = document.getElementById("headerLiveProgressGroup");
 	let frame = 0;
 
-	function layoutHeaderStatusBar() {
-		frame = 0;
-		if (bar.classList.contains("hidden")) return;
-
+	// Positioniert die Leiste und meldet, ob sie zwischen die Nachbarbereiche passt
+	function placeBar() {
 		const minLeft = left.getBoundingClientRect().right + GAP;
 		const maxRight = right.getBoundingClientRect().left - GAP;
 
@@ -3281,7 +3279,37 @@ function initHeaderEventStatusBar() {
 
 		const origin = wrapper.getBoundingClientRect().left + wrapper.clientLeft;
 		bar.style.left = (x - origin) + "px";
-		bar.classList.toggle("no-space", x + bar.offsetWidth > maxRight);
+		return x + bar.offsetWidth <= maxRight;
+	}
+
+	// true, wenn die linken Buttons und .top-buttons nicht mehr nebeneinander passen
+	function isHeaderCrowded() {
+		const rightRect = right.getBoundingClientRect();
+		const contentRight = wrapper.getBoundingClientRect().right
+			- wrapper.clientLeft - parseFloat(getComputedStyle(wrapper).paddingRight);
+		return rightRect.left - left.getBoundingClientRect().right < GAP
+			|| rightRect.right > contentRight + 1;
+	}
+
+	function layoutHeaderStatusBar() {
+		frame = 0;
+		// Immer mit Beschriftung beginnen, damit sie beim Vergrößern zurückkommt
+		left.classList.remove("compact");
+
+		let fits = false;
+		if (!bar.classList.contains("hidden")) {
+			fits = placeBar();
+			if (!fits) {
+				// Erst nur Icons anzeigen und erneut versuchen
+				left.classList.add("compact");
+				fits = placeBar();
+				if (!fits) left.classList.remove("compact");
+			}
+			bar.classList.toggle("no-space", !fits);
+		}
+
+		// Auch ohne Leiste: nur Icons, wenn es für die Buttons selbst zu eng wird
+		if (!fits && isHeaderCrowded()) left.classList.add("compact");
 	}
 
 	function scheduleLayout() {
